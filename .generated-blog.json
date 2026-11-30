@@ -1,5 +1,6 @@
 {
   "slugs": [
+    "geo-airpods-live-translation-models",
     "geo-check-number-scope",
     "geo-core-update-comparison",
     "geo-weekly-observation-incheon-01",
@@ -18,6 +19,7 @@
     "iting-communications-introduction"
   ],
   "englishSlugs": [
+    "geo-airpods-live-translation-models",
     "geo-check-number-scope",
     "geo-core-update-comparison",
     "geo-weekly-observation-incheon-01",
