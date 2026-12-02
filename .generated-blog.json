@@ -1,5 +1,6 @@
 {
   "slugs": [
+    "geo-google-ai-clicks-ctr",
     "geo-airpods-live-translation-models",
     "geo-check-number-scope",
     "geo-core-update-comparison",
@@ -19,6 +20,7 @@
     "iting-communications-introduction"
   ],
   "englishSlugs": [
+    "geo-google-ai-clicks-ctr",
     "geo-airpods-live-translation-models",
     "geo-check-number-scope",
     "geo-core-update-comparison",
