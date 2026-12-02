@@ -17,14 +17,20 @@ sources:
 
 A company can be missing from one AI answer and still appear in later answers on the same topic. We revisited how ITING Communications appears when people look for GEO agencies in Incheon.
 
-## ITING appeared under both types of question
+## What changes when the question includes a location?
 
-In [week 1](/en/blog/geo-weekly-observation-incheon-01/), Gemini mentioned ITING when asked for a GEO agency in Incheon. ITING did not appear in the ChatGPT list we reviewed that day. Both services mentioned ITING when asked for an Incheon agency offering both performance marketing and GEO.
+In [week 1](/en/blog/geo-weekly-observation-incheon-01/), Gemini mentioned ITING in one answer about GEO agencies in Incheon. ITING did not appear in the ChatGPT list we reviewed that day. Both services mentioned ITING when asked about agencies offering both performance marketing and GEO in Incheon.
 
-In our cumulative observations through December 1, **ITING appeared in answers to both types of question**. It was mentioned more often when the question asked for both services. The cumulative sample overlaps the earlier observation period, so it does not tell us whether mentions rose week over week or whether ChatGPT is now more likely to recommend ITING.
+In the cumulative observations from November 24 through around noon on December 2, ChatGPT, Gemini and Perplexity each mentioned ITING in at least one answer to the Incheon GEO question. Across the three services, ITING was mentioned more often when the question also asked about performance marketing, but that pattern did not hold for every service. ITING did not appear in the small sample for a new GEO agency question without a location. That does not isolate the effect of the word “Incheon.”
 
-## Once the name appears, check the evidence
+## Same question, different answer the next day
 
-An answer can name a company without citing its website. If an answer says the company is headquartered in Songdo and offers GEO diagnostics, check both the accuracy of those statements and whether the linked sources support them. [2][3] What we observed here was a difference in **how often the company was named**. We have not established a change in citations to our official pages.
+On December 1, one ChatGPT answer named ITING as a candidate and linked directly to our [week 1 observation in Korean](/blog/geo-weekly-observation-incheon-01/). In a sample answer to the same question the following day, ITING was absent. Neither answer on its own tells us how consistently the company is recommended.
 
-Next, we’ll compare answers to the same questions across non-overlapping periods and count mentions and citations separately. On the website, we’ll keep checking whether first-time visitors can easily find where we are based and what services we provide. This is an observation of our own brand, not a client performance report or an agency ranking.
+On December 2, one Perplexity answer described ITING’s Songdo headquarters and what GEO Inside measures and helps improve. Its sources included the Korean versions of our [company profile](/about/) and [services overview](/services/). These are examples of pages that appeared in the answer records. Our week 1 article in particular was written by ITING, so its citation is not independent endorsement.
+
+## What we’ll check next
+
+We’ll check whether our website makes it easy to see what a GEO assessment covers and what changes we help implement afterward. Then we’ll compare answers to the same questions across separate periods, recording brand mentions, recommendations and citations to specific official URLs separately.
+
+This is a cumulative baseline through part of December 2. It overlaps week 1 and does not establish a week-over-week change, the effect of a specific website edit, client performance or an agency ranking.
