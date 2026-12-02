@@ -34,3 +34,5 @@ On December 2, one Perplexity answer described ITING’s Songdo headquarters and
 We’ll check whether our website makes it easy to see what a GEO assessment covers and what changes we help implement afterward. Then we’ll compare answers to the same questions across separate periods, recording brand mentions, recommendations and citations to specific official URLs separately.
 
 This is a cumulative baseline through part of December 2. It overlaps week 1 and does not establish a week-over-week change, the effect of a specific website edit, client performance or an agency ranking.
+
+Related guide: [Three things to verify before choosing a GEO agency](/en/blog/how-to-choose-a-geo-agency/)

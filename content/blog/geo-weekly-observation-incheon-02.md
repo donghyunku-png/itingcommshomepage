@@ -36,3 +36,5 @@ sources:
 이번 리포트는 12월 2일 중간 시점까지 누적한 기준선입니다. 1주차 기간을 포함하고 있어 주간 증감을 보여주지 않으며, 특정 홈페이지 변경의 효과나 고객 성과·업체 순위를 뜻하지 않습니다.
 
 함께 읽기: [AI 검색 성과를 반복 측정하는 방법](/blog/ai-visibility-repeat-measurement/)
+
+고객용 가이드: [GEO 대행사에 확인할 세 가지](/blog/how-to-choose-a-geo-agency/)
