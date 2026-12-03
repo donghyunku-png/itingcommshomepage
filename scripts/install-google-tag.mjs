@@ -2,19 +2,7 @@ import path from 'node:path';
 import { readFile, writeFile } from 'node:fs/promises';
 
 const googleTag = `<!-- ITING_GOOGLE_TAG_START -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', {
-    analytics_storage: 'denied',
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied'
-  });
-  gtag('js', new Date());
-  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-</script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PRW6DWT9"></script>
+<script defer src="/js/website-measurement.js?v=20261203"></script>
 <!-- ITING_GOOGLE_TAG_END -->`;
 const priorInstall = /<!-- ITING_GOOGLE_TAG_START -->[\s\S]*?<!-- ITING_GOOGLE_TAG_END -->/g;
 

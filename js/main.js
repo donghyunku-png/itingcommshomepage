@@ -112,6 +112,7 @@ import {
     guard.finish(result.outcome);
 
     if (result.outcome === 'accepted') {
+      window.itingMeasure?.('generate_lead');
       form.reset();
       setButton(true, copy.acceptedButton);
       showStatus('ok', copy.accepted);

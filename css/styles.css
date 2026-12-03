@@ -668,3 +668,11 @@ html[data-lang="en"] [data-en]:not([data-keep]){/* swap handled by JS */}
 .category-guide h2{margin-top:0;font-size:26px}
 .category-guide p:last-child{margin-bottom:0}
 @media(max-width:520px){.category-guide{padding:20px}.category-guide h2{font-size:23px}}
+
+/* Optional website measurement controls */
+.measurement-settings{display:block;margin:.65rem auto;padding:.35rem .65rem;font:inherit;font-size:.82rem;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.35rem;cursor:pointer}
+.measurement-panel{position:fixed;bottom:1rem;left:1rem;right:1rem;z-index:90;max-width:36rem;margin:auto;padding:.9rem 1rem;background:#fff;color:#081c42;border:1px solid #b5c7da;border-radius:.6rem;box-shadow:0 4px 22px #081c4240;font-size:.9rem}
+.measurement-panel[hidden]{display:none}
+.measurement-panel p{margin:0 0 .55rem}
+.measurement-panel button{font:inherit;padding:.35rem .65rem;color:inherit;background:white;border:1px solid #7a8da6;border-radius:.3rem;margin-right:.45rem;cursor:pointer}
+.measurement-panel a{color:#174579}
