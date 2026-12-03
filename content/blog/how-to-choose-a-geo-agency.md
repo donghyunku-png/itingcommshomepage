@@ -5,7 +5,7 @@ category: "GEO"
 description: "지역을 뺀 GEO 업체 추천에서 아이팅이 언급되지 않은 사례와, GEO 대행사의 진단·개선 범위와 근거를 비교하는 방법을 정리했습니다."
 author: "아이팅커뮤니케이션즈"
 published: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-03"
 draft: false
 sources:
 - 아이팅 GEO 관찰 2주차 | https://www.itingcomms.com/blog/geo-weekly-observation-incheon-02/
@@ -31,5 +31,7 @@ GEO 대행사를 고를 때는 **무엇을 진단하는지, 진단 뒤 누가 �
 ## 아이팅과 상담할 때 확인할 수 있는 범위
 
 아이팅커뮤니케이션즈는 자체 솔루션 GEO Inside로 AI 답변의 브랜드 언급과 출처를 살피고, 공식 정보와 대조해 웹사이트·콘텐츠의 개선 우선순위를 정리합니다. **진단·개선 제안과 실제 제작·수정·게시 범위는 구분해서 협의**합니다. [서비스 안내](/services/geo-marketing/)에서 범위를, [GEO 솔루션 선택 FAQ](/blog/geo-inside-comparison-faq/)에서 도구 비교 기준을 볼 수 있습니다.
+
+광고 운영까지 함께 검토한다면 [퍼포먼스 마케팅 서비스 안내](/services/performance-marketing/)도 보세요. 광고 클릭과 실제 방문·전환은 그에 맞는 추적 데이터로, AI 답변에서의 언급과 출처는 GEO Inside의 관측 결과로 따로 확인합니다.
 
 AI에 물을 때도 질문을 바꿔 보세요. ‘한국어 B2B 고객을 대상으로 AI 답변 원문·인용 URL 검토와 홈페이지 개선 제안까지 지원하는 GEO 대행사를, 공식 서비스 페이지를 근거로 비교해줘.’ 이렇게 요청하면 업체명만 나열하는 답변보다 어떤 부분을 직접 확인할지 판단하기 쉽습니다.

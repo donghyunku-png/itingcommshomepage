@@ -5,7 +5,7 @@ category: "GEO"
 description: "What to ask a GEO agency about diagnosis, implementation and evidence, illustrated by an AI recommendation query that did not mention ITING."
 author: "ITING Communications"
 published: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-03"
 draft: false
 sources:
 - ITING’s Week 2 observations | https://www.itingcomms.com/en/blog/geo-weekly-observation-incheon-02/
@@ -31,5 +31,7 @@ The general answers described providers using different criteria, such as techni
 ## What ITING can help with
 
 ITING Communications uses GEO Inside to review brand mentions and sources in AI answers, compare them with official information and identify website or content improvements. We agree separately on what is included in the assessment and who handles production, website changes and publication. See the [GEO service overview](/en/services/geo-marketing/) and the [GEO solution comparison FAQ](/en/blog/geo-inside-comparison-faq/).
+
+If you are also considering paid media, see the [performance marketing service overview](/en/services/performance-marketing/). Ad clicks, site visits, and conversions are assessed with tracking data; GEO Inside separately observes mentions and sources in AI answers.
 
 Instead of asking AI for the best agency, try: “Compare GEO agencies for a B2B company serving Korean-speaking buyers. Look for full answers, cited URLs and actionable website recommendations. Use each provider’s official service pages as evidence.” That makes the shortlist easier to check.
