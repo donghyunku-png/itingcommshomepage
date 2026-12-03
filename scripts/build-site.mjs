@@ -1,5 +1,6 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { installGoogleTag } from './install-google-tag.mjs';
 import { renderInline } from './markdown-inline.mjs';
 import { buildServicePages } from './build-service-pages.mjs';
 import { articleImage, imageMetadata, checkArticleImageFile, validateArticleImage } from './article-images.mjs';
@@ -457,4 +458,5 @@ await buildLocales();
 await injectHomepage(articles.englishPublished, 'en');
 const servicePaths = await buildServicePages(root, outputRoot);
 await buildDiscovery(articles.published, articles.englishPublished, servicePaths);
+await installGoogleTag(outputRoot, siteUrl, reviewFlag);
 console.log(`Built ${reviewFlag ? 'private review' : 'public'} site with ${articles.published.length} Korean, ${articles.englishPublished.length} English, and ${articles.drafts.length} draft post(s) at ${outputRoot}.`);
