@@ -5,13 +5,14 @@ category: "GEO"
 description: "한 사이트의 AI 검색 클릭 추정 실험을 계기로 살펴보는 노출, 유입, 문의 성과의 구분과 측정 방법"
 author: "ITING Communications"
 published: "2026-11-11"
-updated: "2026-11-11"
+updated: "2026-12-05"
 draft: false
 sources:
   - Zyppy Signal | https://signal.zyppy.com/p/we-opted-out-of-google-ai-search
   - Search Engine Journal | https://www.searchenginejournal.com/googles-ai-features-sent-one-site-an-estimated-21-of-its-clicks/596267/
   - Google Search Console Help | https://support.google.com/webmasters/answer/16984139
   - Google Search Console Help | https://support.google.com/webmasters/answer/16908024
+  - Google Search Central | https://developers.google.com/search/blog/2026/12/search-generative-ai-insights#clicks_and_ctr_in_the_generative_ai_performance_reports
 ---
 
 # AI 검색이 만든 클릭, 추정치와 실측치를 나눠 봅니다
@@ -30,12 +31,14 @@ Zyppy의 Cyrus Shepard는 자사 사이트를 2026년 9월 1일부터 28일간 �
 
 ## 먼저 실제로 볼 수 있는 항목을 확인합니다
 
-2026년 11월 11일 확인한 구글 공식 도움말은 생성형 AI 성과 보고서에서 AI Overviews와 AI Mode의 노출수를 제공한다고 설명합니다. 페이지, 국가, 기기 등의 구분도 안내하지만, AI 클릭을 따로 집계하는 항목은 이 문서에서 확인되지 않습니다. 보고서가 보이지 않는 이유로는 충분한 노출이 쌓이지 않은 경우도 제시합니다. [구글 보고서 안내](https://support.google.com/webmasters/answer/16984139)
+2026년 11월 11일 당시 구글 공식 도움말은 생성형 AI 성과 보고서에서 AI Overviews와 AI Mode의 노출수를 제공한다고 설명했습니다. 페이지, 국가, 기기 등의 구분도 안내했지만, AI 클릭을 따로 집계하는 항목은 당시 문서에서 확인되지 않았습니다. 보고서가 보이지 않는 이유로는 충분한 노출이 쌓이지 않은 경우도 제시합니다. [구글 보고서 안내](https://support.google.com/webmasters/answer/16984139)
+
+**2026년 12월 5일 업데이트.** Google은 12월 1일(미국 현지) Search와 Discover의 생성형 AI 성과 보고서에 클릭수와 평균 클릭률(CTR)을 추가했다고 [발표했습니다](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights#clicks_and_ctr_in_the_generative_ai_performance_reports). 해당 속성에서 데이터가 표시되면 Google AI 클릭과 웹 검색 전체 클릭을 별도 열에 기록하세요. 둘을 합치거나, AI 클릭을 브랜드 인용률·문의·매출로 읽지 않습니다. 보고서나 데이터가 없으면 0이 아니라 미확인으로 남깁니다. [Google AI 클릭과 브랜드 인용률을 구분하는 방법](/blog/geo-google-ai-clicks-ctr/)
 
 따라서 보고서를 만들 때는 다음처럼 관측한 내용을 나눠 적어보기를 권합니다.
 
 - 답변 관측: 어떤 서비스에서 어떤 질문에 브랜드나 링크가 보였는가
-- 검색 성과: 확인 가능한 보고서에 어떤 노출수와 전체 검색 클릭이 기록됐는가
+- 검색 성과: 웹 검색 전체 지표와, 표시되는 경우 Google AI 노출·클릭·평균 CTR을 각각 기록했는가
 - 사이트 성과: 방문 이후 문의나 구매처럼 정해 둔 행동이 발생했는가
 - 추정: 직접 확인하지 못한 부분을 어떤 가정과 비교로 계산했는가
 
@@ -68,4 +71,4 @@ GEO 성과를 설명할 때도 확인한 범위를 분명히 하는 것이 출�
 - Google Search Console Help. [Generative AI performance report (Search)](https://support.google.com/webmasters/answer/16984139).
 - Google Search Console Help. [Search generative AI control](https://support.google.com/webmasters/answer/16908024).
 
-자료 확인일: 2026년 11월 11일. 외부 단일 사이트 실험과 구글 공식 도움말을 바탕으로 작성했습니다. 측정 제안은 ITING의 해설이며, 고객 실적이나 성과 보장을 뜻하지 않습니다.
+자료 확인일: 2026년 11월 11일(초판), 12월 5일(Google 보고서 업데이트). 외부 단일 사이트 실험과 구글 공식 도움말을 바탕으로 작성했습니다. 측정 제안은 ITING의 해설이며, 고객 실적이나 성과 보장을 뜻하지 않습니다.
