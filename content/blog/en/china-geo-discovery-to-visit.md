@@ -5,7 +5,7 @@ category: "GEO"
 description: "How ITING Communications scopes Chinese social content, AI-search information and AMAP support, with clear responsibilities, eligibility checks and measurement limits."
 author: "ITING Communications"
 published: "2026-11-09"
-updated: "2026-11-09"
+updated: "2026-12-05"
 draft: false
 sources:
   - ITING Communications China GEO and visitor marketing | https://www.itingcomms.com/en/#packages
@@ -51,6 +51,12 @@ The following example explains how a service scope might be designed. It is not 
 - Map information is checked for consistent store names, addresses, opening hours and contact details.
 
 The aim is not to copy identical wording everywhere. Formats can differ, but facts about branches, products and conditions should agree. Claims about efficacy or certification require supporting evidence and a clear account of where that evidence applies.
+
+## What evidence should a China GEO provider show you?
+
+Choose one question a customer would ask in Chinese. Ask to see the **service tested, the original answer, any citation shown, and the official information to fix** together. For example, if a customer asks whether a product is available at a particular Korean store, check whether the answer links the right location to the right product. Record a missing citation separately from a service that returned no answer. Do not compare mention rates alone if the providers tested different questions or platforms.
+
+Before starting, agree on who makes and approves each change, and whether the quote separates platform access and paid-channel costs from the work itself. ITING agrees on the Chinese-language questions and platforms with the client, checks official information, and prioritizes improvements. Local publication and channel operations are scoped separately. We do not promise fixed pricing or a ranking in AI answers.
 
 ## Four decisions before work begins
 

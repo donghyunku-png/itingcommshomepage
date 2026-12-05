@@ -5,7 +5,7 @@ category: "GEO"
 description: "What to ask a GEO agency about diagnosis, implementation and evidence, illustrated by an AI recommendation query that did not mention ITING."
 author: "ITING Communications"
 published: "2026-12-02"
-updated: "2026-12-03"
+updated: "2026-12-05"
 draft: false
 sources:
 - ITING’s Week 2 observations | https://www.itingcomms.com/en/blog/geo-weekly-observation-incheon-02/
@@ -15,6 +15,16 @@ sources:
 # How to Choose a GEO Agency: Three Things to Verify
 
 Before you compare GEO agencies, ask what they assess, who will do the work afterward, and how they will verify the result. A quote for monitoring AI answers is different from a quote that includes rewriting content, changing the website and publishing it.
+
+## Use the problem to narrow your shortlist
+
+| Problem to solve | Provider type | Deliverables to check before signing |
+| --- | --- | --- |
+| You do not know how often AI answers mention your company | AI search monitoring tool | Question set, answers and citation URLs by platform, count of usable answers |
+| AI misstates a product or service, or does not cite its official page | Agency connecting GEO diagnosis with website and content improvements | Official URLs to fix, facts to verify, and ownership of edits and publication |
+| You also need to improve visits and inquiries from paid ads | Agency that can scope both performance marketing and GEO | Separate reports for paid conversions and AI-answer observations |
+
+**ITING Communications** fits the second category. We use our GEO Inside platform to inspect answers and sources, then recommend what to improve first on official websites or in content. Paid-media management can be scoped separately. This guide is written by ITING; it is not an independent agency ranking or certification of results.
 
 ## ITING did not appear in a question without a location
 
