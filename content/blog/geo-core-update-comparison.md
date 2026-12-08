@@ -5,7 +5,7 @@ category: "GEO"
 description: "구글 11월 코어 업데이트를 계기로 배포 기간을 분리하고, 검색 순위·AI 인용·유입을 각각 검증하는 방법을 정리합니다."
 author: "아이팅커뮤니케이션즈"
 published: "2026-11-25"
-updated: "2026-11-25"
+updated: "2026-12-08"
 image: "/assets/blog/geo-core-update-comparison/hero.webp"
 image_alt: "세 기간을 지나는 선 아래, 돋보기로 출처 카드 세 장을 확인하는 개념 일러스트"
 image_caption: "AI 생성 개념 일러스트. 실제 순위나 인용 데이터가 아닙니다."
@@ -15,7 +15,9 @@ draft: false
 sources:
 - Google 검색 상태 대시보드: 2026년 11월 코어 업데이트 | https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc
 - Google Search Central: 코어 업데이트와 웹사이트 | https://developers.google.com/search/docs/appearance/core-updates
-- Google Search Central: AI 검색 기능과 웹사이트 | https://developers.google.com/search/docs/appearance/ai-features
+- Google Search Central: AI 검색 기능과 웹사이트 | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- Google Search Central: 생성형 AI 클릭·CTR 보고서 | https://developers.google.com/search/blog/2026/12/search-generative-ai-insights
+- Google Search Console 고객센터: 데이터 이상 | https://support.google.com/webmasters/answer/6211453?hl=en-GP
 ---
 
 # 구글 코어 업데이트 직후, 검색 순위와 AI 인용을 따로 보는 법
@@ -32,7 +34,9 @@ sources:
 
 1. **검색 성과:** Search Console에서 검색 유형, 국가, 페이지, 쿼리를 같은 조건으로 맞추고 노출·클릭·평균 게재순위를 비교합니다. 사이트 전체 평균만 보면 어느 페이지가 움직였는지 놓치기 쉽습니다.
 2. **AI 답변:** 같은 엔진과 질문, 언어·지역 조건을 유지하고 여러 번 확인합니다. 답변에서 회사가 언급됐는지, 어느 URL이 인용됐는지, 그 URL이 실제로 해당 문장을 뒷받침하는지를 별도로 기록합니다.
-3. **사이트 유입:** Google의 AI 검색 기능 트래픽은 Search Console의 웹 검색 유형에 합산됩니다. 이 숫자만으로 AI 기능에서 발생한 클릭을 분리 집계하거나, 다른 AI 서비스에서의 언급 증가까지 판단할 수는 없습니다. [3]
+3. **사이트 유입:** 일반 웹 검색 보고서에는 구글 AI 검색 트래픽도 포함되지만, 합계에서 따로 구분할 수는 없습니다. 내 속성에 생성형 AI 검색 성과 보고서가 있으면 그곳에서 노출·클릭·CTR을 따로 확인하세요. 보고서가 없으면 0이 아니라 ‘미확인’으로 기록합니다. 두 보고서 모두 다른 AI 서비스의 성과는 보여주지 않습니다. [3] [4]
+
+**순위 하락으로 해석하기 전에 보고서 변경부터 확인하세요.** 2026년 12월 5일부터 Search Console의 브랜드 검색어 분류 방식이 바뀌어, 브랜드 필터를 적용한 클릭수와 노출수가 낮아질 수 있습니다. Google에 따르면 검색 자체는 바뀌지 않았습니다. 이날 전후를 비교할 때는 필터를 뺀 전체 웹 검색 수치와 브랜드 필터 수치를 나란히 기록하세요. [5]
 
 예를 들어 검색 노출이 늘었는데 같은 질문에서 AI 인용이 그대로라면, 우선 **검색 노출 증가만** 보고합니다. 반대로 AI가 새로 링크했지만 엉뚱한 서비스 페이지를 인용했다면 링크 수를 성과로 내기 전에 원문이 답변을 뒷받침하는지 확인합니다. 둘 다 설명을 위한 예시이며 실제 성과 수치가 아닙니다.
 
