@@ -7,7 +7,7 @@ import { articleImage, imageMetadata, checkArticleImageFile, validateArticleImag
 
 const root = process.cwd();
 const siteUrl = 'https://www.itingcomms.com';
-const likesOrigin = process.env.ARTICLE_LIKES_ORIGIN || '';
+const likesOrigin = 'https://iting-article-likes.donghyun-ku.workers.dev';
 if (likesOrigin && !/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(likesOrigin)) throw new Error('Invalid article likes Worker origin');
 const contentDir = path.join(root, 'content', 'blog');
 const englishContentDir = path.join(contentDir, 'en');

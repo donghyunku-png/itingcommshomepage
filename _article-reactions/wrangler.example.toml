@@ -11,5 +11,5 @@ database_id = "REPLACE_WITH_ISOLATED_DATABASE_ID"
 
 [[ratelimits]]
 name = "VOTE_LIMIT"
-namespace_id = "1001"
+namespace_id = "2026120901"
 simple = { limit = 12, period = 60 }
