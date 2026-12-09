@@ -540,6 +540,7 @@ html[lang="en"] #contact-h2{max-width:19ch;letter-spacing:-.035em;line-height:1.
 }
 .footer-bottom a{color:#cfd9ee;border-bottom:1px solid rgba(255,255,255,.25)}
 .footer-bottom a:hover{color:#fff}
+.site-footer .venture-certificate-link{overflow-wrap:anywhere}
 .footer-grid-compact{grid-template-columns:1.5fr 1fr 1fr}
 @media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}.footer-bottom{flex-direction:column;align-items:flex-start}}
 @media (max-width:560px){.footer-grid{grid-template-columns:1fr}}

@@ -130,7 +130,7 @@ function siteHeader(locale = 'ko', alternatePath = '') {
 
 function siteFooter(locale = 'ko') {
   const english = locale === 'en';
-  return `<footer class="site-footer"><div class="footer-bottom container"><p>© 2026 ITING Communications Inc.</p><p><a href="${english ? '/en/privacy.html' : '/privacy.html'}">${english ? 'Privacy Policy' : '개인정보처리방침'}</a> · <a href="${english ? '/en/terms.html' : '/terms.html'}">${english ? 'Terms of Use' : '이용약관'}</a> · <a href="${english ? '/en' : ''}/about/#venture-enterprise">${english ? 'Venture Enterprise Confirmation' : '벤처기업 확인'}</a></p></div></footer>`;
+  return `<footer class="site-footer"><div class="footer-bottom container"><p>© 2026 ITING Communications Inc.</p><p><a href="${english ? '/en/privacy.html' : '/privacy.html'}">${english ? 'Privacy Policy' : '개인정보처리방침'}</a> · <a href="${english ? '/en/terms.html' : '/terms.html'}">${english ? 'Terms of Use' : '이용약관'}</a> · <a class="venture-certificate-link" href="${english ? '/en' : ''}/about/#venture-enterprise">${english ? 'Venture Enterprise Certificate No. 20261209030071 (Valid Dec 9, 2026–Dec 8, 2029)' : '벤처기업 발급번호 제 20261209030071 호 (유효기간 2026.12.09~2029.12.08)'}</a></p></div></footer>`;
 }
 
 const articlePath = (article, locale = 'ko') => {
