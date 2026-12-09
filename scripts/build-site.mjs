@@ -136,6 +136,28 @@ const articlePath = (article, locale = 'ko') => {
   return article.isDraft ? `${prefix}/blog/review/${article.meta.slug}/` : `${prefix}/blog/${article.meta.slug}/`;
 };
 
+function articleActions(locale, canonical) {
+  const english = locale === 'en';
+  return `<section class="article-actions" aria-label="${english ? 'Article feedback and sharing' : '글 평가 및 공유'}" data-article-actions hidden>
+    <div class="article-actions-row">
+      <div class="article-actions-group" role="group" aria-labelledby="article-vote-label">
+        <span id="article-vote-label">${english ? 'Was this article helpful?' : '이 글이 도움이 되었나요?'}</span>
+        <button type="button" data-article-vote="up" aria-pressed="false"><span aria-hidden="true">👍</span> ${english ? 'Helpful' : '도움 됐어요'}</button>
+        <button type="button" data-article-vote="down" aria-pressed="false"><span aria-hidden="true">👎</span> ${english ? 'Not helpful' : '아쉬워요'}</button>
+      </div>
+      <div class="article-actions-group" role="group" aria-label="${english ? 'Share this article' : '이 글 공유하기'}">
+        <button type="button" data-article-share hidden>${english ? 'Share' : '공유하기'}</button>
+        <button type="button" data-article-copy>${english ? 'Copy link' : '링크 복사'}</button>
+      </div>
+    </div>
+    <label class="article-link-fallback" data-article-link-fallback hidden>
+      ${english ? 'Article link' : '원문 링크'}
+      <input type="url" readonly value="${escapeHtml(canonical)}">
+    </label>
+    <p class="article-actions-status" role="status"></p>
+  </section><script src="/js/article-actions.js" defer></script>`;
+}
+
 function articlePage(article, locale = 'ko') {
   const { meta, body, isDraft } = article;
   const english = locale === 'en';
@@ -161,7 +183,7 @@ function articlePage(article, locale = 'ko') {
     ? `<span class="review-badge">${english ? 'Review draft · Do not publish' : '검토용 초안 · 공개 금지'}</span>`
     : `<time datetime="${meta.published}">${meta.published}</time>${meta.updated ? `<span>${english ? 'Updated' : '업데이트'} <time datetime="${meta.updated}">${meta.updated}</time></span>` : ''}`;
   const alternates = isDraft ? '' : `<link rel="alternate" hreflang="ko" href="${koreanUrl}"><link rel="alternate" hreflang="en" href="${englishUrl}"><link rel="alternate" hreflang="x-default" href="${koreanUrl}">`;
-  return `<!doctype html><html lang="${english ? 'en' : 'ko'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#02103a"><title>${escapeHtml(meta.title)} | ITING Insights</title><meta name="description" content="${escapeHtml(meta.description)}"><meta name="author" content="${escapeHtml(meta.author)}"><meta name="robots" content="${robots}">${canonicalLink}${alternates}<link rel="alternate" type="application/rss+xml" title="ITING Insights" href="${english ? '/en/feed.xml' : '/feed.xml'}"><meta property="og:type" content="article"><meta property="og:site_name" content="ITING Communications"><meta property="og:locale" content="${english ? 'en_US' : 'ko_KR'}"><meta property="og:title" content="${escapeHtml(meta.title)}"><meta property="og:description" content="${escapeHtml(meta.description)}">${imageMetadata(meta, siteUrl)}${isDraft ? '' : `<meta property="og:url" content="${canonical}"><meta property="article:published_time" content="${meta.published}"><meta property="article:modified_time" content="${modified}">`}<meta property="article:section" content="${escapeHtml(meta.category)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Itingcomms"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/styles.css">${schema}</head><body>${siteHeader(locale, english ? `/blog/${meta.slug}/` : `/en/blog/${meta.slug}/`)}<main class="article container"><a class="svc-link" href="${english ? '/en/blog/' : '/blog/'}">← ${english ? 'Insights' : '인사이트'}</a><p class="kicker">${escapeHtml(meta.category)}</p><h1>${escapeHtml(meta.title)}</h1><p class="article-dek">${escapeHtml(meta.description)}</p><div class="blog-meta"><span>${escapeHtml(meta.author)}</span>${articleMeta}</div>${articleImage(meta, { hero: true })}<article class="article-body">${renderMarkdown(body)}</article>${sources ? `<section class="article-sources"><h2>${english ? 'Sources' : '출처'}</h2><ol>${sources}</ol></section>` : ''}</main>${siteFooter(locale)}</body></html>`;
+  return `<!doctype html><html lang="${english ? 'en' : 'ko'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#02103a"><title>${escapeHtml(meta.title)} | ITING Insights</title><meta name="description" content="${escapeHtml(meta.description)}"><meta name="author" content="${escapeHtml(meta.author)}"><meta name="robots" content="${robots}">${canonicalLink}${alternates}<link rel="alternate" type="application/rss+xml" title="ITING Insights" href="${english ? '/en/feed.xml' : '/feed.xml'}"><meta property="og:type" content="article"><meta property="og:site_name" content="ITING Communications"><meta property="og:locale" content="${english ? 'en_US' : 'ko_KR'}"><meta property="og:title" content="${escapeHtml(meta.title)}"><meta property="og:description" content="${escapeHtml(meta.description)}">${imageMetadata(meta, siteUrl)}${isDraft ? '' : `<meta property="og:url" content="${canonical}"><meta property="article:published_time" content="${meta.published}"><meta property="article:modified_time" content="${modified}">`}<meta property="article:section" content="${escapeHtml(meta.category)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Itingcomms"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/styles.css">${schema}</head><body>${siteHeader(locale, english ? `/blog/${meta.slug}/` : `/en/blog/${meta.slug}/`)}<main class="article container"><a class="svc-link" href="${english ? '/en/blog/' : '/blog/'}">← ${english ? 'Insights' : '인사이트'}</a><p class="kicker">${escapeHtml(meta.category)}</p><h1>${escapeHtml(meta.title)}</h1><p class="article-dek">${escapeHtml(meta.description)}</p><div class="blog-meta"><span>${escapeHtml(meta.author)}</span>${articleMeta}</div>${articleImage(meta, { hero: true })}<article class="article-body">${renderMarkdown(body)}</article>${sources ? `<section class="article-sources"><h2>${english ? 'Sources' : '출처'}</h2><ol>${sources}</ol></section>` : ''}${isDraft ? '' : articleActions(locale, canonical)}</main>${siteFooter(locale)}</body></html>`;
 }
 
 function filterNav(active = 'all', locale = 'ko') {
