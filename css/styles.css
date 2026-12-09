@@ -693,3 +693,16 @@ html[data-lang="en"] [data-en]:not([data-keep]){/* swap handled by JS */}
 .article-link-fallback{display:block;margin-top:10px;font-size:.875rem;color:var(--navy)}
 .article-link-fallback input{display:block;width:100%;margin-top:4px;padding:8px;border:1px solid #a7b6ce;border-radius:8px;color:var(--navy);background:var(--white);font:inherit}
 @media (max-width:520px){.article-actions{padding:14px}.article-actions-group>span{flex-basis:100%}}
+
+/* Local article search on the public insight lists. */
+.blog-search{max-width:42rem;margin:0 0 1.35rem}
+.blog-search label{display:block;margin-bottom:.4rem;color:var(--navy);font-weight:700}
+.blog-search-controls{display:flex;gap:.5rem}
+.blog-search-controls input,.blog-search-controls button{min-height:44px;border:1px solid #8293af;border-radius:10px;background:#fff;color:var(--navy);font:inherit;padding:.55rem .8rem}
+.blog-search-controls input{flex:1;min-width:0;width:100%;font-size:1rem}
+.blog-search-controls button{flex:none;cursor:pointer}
+.blog-search-controls button:hover{background:#edf3ff}
+.blog-search-controls :is(input,button):focus-visible{outline:2px solid #3054a0;outline-offset:2px}
+.blog-search-status{margin:.5rem 0 0;font-size:.9rem;color:#41516e}
+.blog-search-status:empty{margin:0}
+.blog-search[hidden],.blog-search [hidden],.blog-list .blog-row[hidden]{display:none}

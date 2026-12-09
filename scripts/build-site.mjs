@@ -197,6 +197,17 @@ function filterNav(active = 'all', locale = 'ko') {
   }).join('')}</nav>`;
 }
 
+function articleSearch(locale) {
+  const [title, hint, clear, count, empty] = locale === 'en'
+    ? ['Search articles', 'e.g. GEO, China, Search Console', 'Clear', '{count} articles found', 'No matching articles. Try a different keyword.']
+    : ['아티클 검색', '예: GEO, 중국, 검색 콘솔', '지우기', '검색 결과 {count}건', '검색 결과가 없습니다. 다른 검색어로 찾아보세요.'];
+  return `<form class="blog-search" role="search" aria-labelledby="blog-search-label" data-article-search data-count="${count}" data-empty="${empty}" hidden>
+    <label id="blog-search-label" for="blog-search-input">${title}</label>
+    <div class="blog-search-controls"><input type="search" id="blog-search-input" placeholder="${hint}" maxlength="100" autocomplete="off"><button type="reset" hidden>${clear}</button></div>
+    <p class="blog-search-status" role="status" aria-atomic="true"></p>
+  </form><script src="/js/article-search.js" defer></script>`;
+}
+
 function articleList(articles, locale = 'ko') {
   const english = locale === 'en';
   if (!articles.length) return `<div class="blog-empty"><strong>${english ? 'No published articles yet.' : '아직 공개된 글이 없습니다.'}</strong><p>${english ? 'Articles appear here after editorial and source review.' : '검토와 출처 확인을 마친 글부터 게시합니다.'}</p></div>`;
@@ -347,7 +358,7 @@ function blogShell({ articles, active = 'all', title, description, isReview = fa
     };
   }
   const structuredData = isReview ? '' : `<script type="application/ld+json">${JSON.stringify(collection).replaceAll('<', '\\u003c')}</script>`;
-  return `<!doctype html><html lang="${english ? 'en' : 'ko'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#02103a"><title>${escapeHtml(title)} | ITING Insights</title><meta name="description" content="${escapeHtml(description)}">${robots}${isReview ? '' : `<link rel="canonical" href="${siteUrl}${canonicalPath}">${alternates}`}<link rel="alternate" type="application/rss+xml" title="ITING Insights" href="${english ? '/en/feed.xml' : '/feed.xml'}"><meta property="og:type" content="website"><meta property="og:site_name" content="ITING Communications"><meta property="og:locale" content="${english ? 'en_US' : 'ko_KR'}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}">${isReview ? '' : `<meta property="og:url" content="${siteUrl}${canonicalPath}">`}<meta property="og:image" content="${siteUrl}/assets/logo.png"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/styles.css">${structuredData}</head><body>${siteHeader(locale, english ? localPath : `/en${localPath}`)}${isReview ? '<div class="review-ribbon">PRIVATE REVIEW · 공개 전 초안 포함</div>' : ''}<section class="blog-profile"><div class="container blog-profile-inner"><div><p class="kicker">ITING INSIGHTS</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p></div><div class="blog-profile-seal" aria-hidden="true">ITING</div></div></section><main class="container blog-shell">${filterNav(active, locale)}${categoryGuide(active, locale)}${articleList(articles, locale)}</main>${siteFooter(locale)}</body></html>`;
+  return `<!doctype html><html lang="${english ? 'en' : 'ko'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#02103a"><title>${escapeHtml(title)} | ITING Insights</title><meta name="description" content="${escapeHtml(description)}">${robots}${isReview ? '' : `<link rel="canonical" href="${siteUrl}${canonicalPath}">${alternates}`}<link rel="alternate" type="application/rss+xml" title="ITING Insights" href="${english ? '/en/feed.xml' : '/feed.xml'}"><meta property="og:type" content="website"><meta property="og:site_name" content="ITING Communications"><meta property="og:locale" content="${english ? 'en_US' : 'ko_KR'}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}">${isReview ? '' : `<meta property="og:url" content="${siteUrl}${canonicalPath}">`}<meta property="og:image" content="${siteUrl}/assets/logo.png"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/styles.css">${structuredData}</head><body>${siteHeader(locale, english ? localPath : `/en${localPath}`)}${isReview ? '<div class="review-ribbon">PRIVATE REVIEW · 공개 전 초안 포함</div>' : ''}<section class="blog-profile"><div class="container blog-profile-inner"><div><p class="kicker">ITING INSIGHTS</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p></div><div class="blog-profile-seal" aria-hidden="true">ITING</div></div></section><main class="container blog-shell">${filterNav(active, locale)}${categoryGuide(active, locale)}${!isReview && articles.length ? articleSearch(locale) : ''}${articleList(articles, locale)}</main>${siteFooter(locale)}</body></html>`;
 }
 
 function latestSection(articles, locale = 'ko') {
