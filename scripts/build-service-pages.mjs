@@ -7,7 +7,7 @@ const esc = (value = '') => String(value).replaceAll('&', '&amp;').replaceAll('<
 const json = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const org = { '@type': 'Organization', '@id': `${site}/#organization`, name: 'ITING Communications Inc.', alternateName: ['주식회사 아이팅커뮤니케이션즈', '아이팅커뮤니케이션즈', 'ITING Communications'], url: `${site}/`, logo: `${site}/assets/logo.png`, email: 'sales@itingcomms.com', address: headOfficeAddress, location: officeLocations };
 const officialSources = [
-  ['Google Search Central: AI features and your website', 'https://developers.google.com/search/docs/appearance/ai-features'],
+  ['Google Search Central: Optimizing your website for generative AI features', 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide'],
   ['OpenAI: Overview of OpenAI Crawlers', 'https://developers.openai.com/api/docs/bots'],
   ['Anthropic: Crawlers and site-owner controls', 'https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler'],
   ['Perplexity: Crawlers', 'https://docs.perplexity.ai/docs/resources/perplexity-crawlers'],
