@@ -1,0 +1,15 @@
+name = "iting-article-likes"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "iting-article-likes"
+database_id = "REPLACE_WITH_ISOLATED_DATABASE_ID"
+
+[[ratelimits]]
+name = "VOTE_LIMIT"
+namespace_id = "1001"
+simple = { limit = 12, period = 60 }
