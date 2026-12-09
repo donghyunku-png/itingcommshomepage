@@ -70,3 +70,37 @@ for (const prefix of ['', '/en']) {
   }
 }
 console.log('Category guide tests passed.');
+
+const schemas = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .flatMap(([, source]) => {
+    const parsed = JSON.parse(source);
+    return parsed['@graph'] ?? [parsed];
+  });
+for (const url of urls) {
+  const pathname = new URL(url).pathname;
+  const html = await htmlFor(pathname);
+  const metas = [...html.matchAll(/<meta\s[^>]+>/g)].map(match=>attrs(match[0]));
+  assert(!metas.some(meta => /^(?:robots|googlebot|bingbot)$/i.test(meta.name ?? '') &&
+    /(?:^|[\s,])(?:noindex|nosnippet|none)(?:$|[\s,])/i.test(meta.content ?? '')), `${pathname}: no blanket index or snippet block`);
+  const nodes = schemas(html);
+  if (pathname === '/' || pathname === '/en/') {
+    const brand = metas.find(meta => meta.property === 'og:site_name').content;
+    const organization = nodes.find(node => node['@type'] === 'Organization');
+    assert.equal(organization.name, brand, `${pathname}: structured organization and public brand must match`);
+    assert.equal(organization.legalName, '주식회사 아이팅커뮤니케이션즈');
+    assert.equal(nodes.find(node => node['@type'] === 'WebSite').name, brand);
+  }
+  if (/^\/(?:en\/)?blog\/(?:category\/[^/]+\/)?$/.test(pathname)) {
+    const collection = nodes.find(node => node['@type'] === 'CollectionPage');
+    assert.equal(collection.url, url);
+    const cards = [...html.matchAll(/<h2><a href="([^"]+)">([\s\S]*?)<\/a><\/h2>/g)]
+      .map(([, href, title], index) => [index+1, new URL(href, url).href, text(title)]);
+    assert.deepEqual((collection.mainEntity?.itemListElement ?? []).map(item => [item.position,item.url,item.name]), cards);
+    if (cards.length) assert.equal(collection.mainEntity.numberOfItems, cards.length);
+    if (/\/category\/(?:ai-trends|company-news)\/$/.test(pathname)) {
+      const [, guide] = html.match(/<section class="category-guide[^>]*>([\s\S]*?)<\/section>/);
+      assert(text(guide).length >= 500, `${pathname}: meaningful guide in the server response`);
+    }
+  }
+}
+console.log('Audit regression tests passed: public brand, collection markup and pre-rendered category text.');

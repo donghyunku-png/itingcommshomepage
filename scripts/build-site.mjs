@@ -176,7 +176,7 @@ function articlePage(article, locale = 'ko') {
     inLanguage: english ? 'en' : 'ko-KR', mainEntityOfPage: canonical,
     ...(meta.image ? { image: { '@type': 'ImageObject', url: `${siteUrl}${meta.image}`, width: Number(meta.image_width), height: Number(meta.image_height), caption: meta.image_caption } } : {}),
     author: { '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: meta.author, url: `${siteUrl}/about/` },
-    publisher: { '@type': 'Organization', name: 'ITING Communications Inc.', logo: { '@type': 'ImageObject', url: `${siteUrl}/assets/logo.png` } },
+    publisher: { '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 'ITING Communications', logo: { '@type': 'ImageObject', url: `${siteUrl}/assets/logo.png` } },
   }).replaceAll('<', '\\u003c')}</script>`;
   const robots = isDraft ? 'noindex,nofollow,noarchive' : 'index,follow,max-snippet:-1,max-image-preview:large';
   const canonicalLink = isDraft ? '' : `<link rel="canonical" href="${canonical}">`;
@@ -232,33 +232,86 @@ const categoryGuides = {
   "ax": {
     "ko": {
       "title": "AI로 업무를 자동화하기 전 확인할 것",
+      "updated": "2026-12-09",
       "intro": "AX(AI 전환)는 챗봇을 추가하는 일을 넘어 업무 수행 방식을 바꾸는 과정입니다. 반복 업무 하나부터 시작하고 책임자를 정한 뒤 기존 방식과 결과를 비교하는 것이 좋습니다.",
       "steps": [
         "입력 자료, 필요한 결과물, 담당자와 예외를 적고 수동 처리 방법을 남깁니다.",
         "고객정보와 비공개 자료의 사용 가능 범위를 확인하고 승인된 도구에 필요한 최소 자료만 제공합니다.",
         "초안 생성과 외부 게시·결제·계정 변경을 구분하고 승인 및 중단 조건을 정합니다.",
-        "생성 속도뿐 아니라 수정 시간, 오류와 미처리 예외를 기록합니다. 작은 시험 운영 후 범위를 넓힙니다."
+        "같은 입력을 수동 방식과 AI 방식으로 처리해 초안 작성부터 검수 완료까지 걸린 시간과 오류를 비교합니다. 검수 시간을 포함해도 개선되는지 확인한 후 범위를 넓힙니다."
       ],
       "note": "이 체크리스트는 고객 수행 사례가 아닌 입문 안내입니다. 아래는 다른 카테고리에서 함께 읽을 글입니다."
     },
     "en": {
       "title": "Before automating a task with AI",
+      "updated": "2026-12-09",
       "intro": "AI transformation (AX) changes how work is done, rather than simply adding a chatbot. Start with one repeated task, keep responsibility clear and compare the outcome with the existing process.",
       "steps": [
         "List the input, expected output, owner and exceptions. Keep a manual fallback available.",
         "Check permitted use of customer or confidential information. Use approved tools and minimum necessary data.",
         "Separate draft creation from publication, payment and account changes. Define approval and stop conditions.",
-        "Track correction time, errors and unresolved exceptions, not just generation speed. Expand after a small pilot."
+        "Run the same inputs through the manual and AI workflows. Compare elapsed time through final review and track errors. Expand only if the workflow still improves when review time is included."
       ],
       "note": "This checklist is an introductory guide, not a customer case study. The links below are related reading from other categories."
     }
   }
 };
+const overviewGuides = {
+  'ai-trends': {
+    ko: {
+      title: 'AI 동향을 읽을 때 확인할 세 가지',
+      paragraphs: [
+        '새 AI 모델이나 검색 기능이 발표됐다고 해서 모든 이용자에게 바로 제공되는 것은 아닙니다. 이 카테고리에서는 모델과 서비스의 변화, 검색 화면에서 실제로 확인되는 기능, 기업이 고객에게 정보를 전하는 방식의 변화를 구분해 다룹니다. 발표 내용과 직접 관찰한 결과가 다르면 둘을 따로 설명합니다.',
+        '첫째, 무엇이 바뀌었는지 확인합니다. 같은 이름을 쓰더라도 검색 서비스의 요약 화면과 별도 챗봇, 개발자용 API는 다른 결과를 보여줄 수 있습니다. 공식 발표와 제품 문서에서 적용 국가, 언어, 계정 조건을 봐야 내 환경에서도 쓸 수 있는지 판단할 수 있습니다.',
+        '둘째, 비교 조건을 봅니다. 예를 들어 같은 상품을 AI에 보여 줘도 질문에 넣은 예산이나 사용 목적에 따라 추천이 달라질 수 있습니다. 어떤 상품이 한 번 나왔다는 사실을 시장의 선호로 해석하지 않고, 질문과 날짜, 엔진을 기록해 여러 번 비교합니다. 답변에 등장한 브랜드와 실제 링크로 연결된 출처도 구분합니다.',
+        '셋째, 실무에서 바꿀 것과 지켜볼 것을 나눕니다. 고객이 찾는 제품 설명이나 공식 출처가 빠져 있다면 우선 보강할 수 있습니다. 반면 아직 지역이나 계정에 따라 다르게 제공되는 기능이라면 전면 개편보다 작은 변경부터 시험하고, 실제 문의나 방문에 어떤 변화가 있었는지 따로 확인하는 편이 좋습니다.'
+      ]
+    },
+    en: {
+      title: 'How to read changes in AI products and search',
+      paragraphs: [
+        'A new AI model or search feature is rarely available to every user on the day it is announced. This section distinguishes model and product updates, features visible on the search page, and changes to the way companies share information with customers. We separate announcements from observations.',
+        'First, identify what changed and where it is available. A search summary, a standalone assistant and a developer API may share a name but return different results. Check the official documentation for the supported countries, languages and account requirements.',
+        'Next, compare like with like. The same set of products may produce different recommendations when the question changes the budget or intended use. Record the exact question, date and engine before repeating a test. Distinguish a brand mention from a link to the underlying source.',
+        'Finally, decide what to change now and what to observe. Fix missing official product information first. If a feature is still rolling out unevenly, test a small change instead of rebuilding the website, and measure changes in visits and enquiries separately.'
+      ]
+    }
+  },
+  'company-news': {
+    ko: {
+      title: '아이팅커뮤니케이션즈의 소식에서 찾을 수 있는 것',
+      paragraphs: [
+        '회사 소식에는 아이팅커뮤니케이션즈의 서비스 안내, GEO Inside 업데이트, 실무서와 공개 자료 소식을 모았습니다. 신규 기능 소개와 실제 운영 범위를 구분해 읽을 수 있도록 각 글에 날짜를 표시합니다. 책이나 도구를 소개할 때는 직접 확인할 수 있는 공식 페이지도 함께 안내합니다.',
+        '처음 방문했다면 회사와 서비스 소개부터 보세요. AI 검색에서 브랜드가 어떻게 언급되는지 살펴보는 GEO 마케팅, 매체별 캠페인을 집행하고 결과를 확인하는 퍼포먼스 광고, 행사 기획과 운영은 서로 다른 업무입니다. 서비스별 안내에서 무엇을 맡길 수 있고 어떤 자료를 준비해야 하는지 먼저 확인하면 상담 범위를 좁히는 데 도움이 됩니다.',
+        'GEO Inside 소식은 고객 질문을 정하고 AI 답변에서 브랜드 언급과 인용 출처를 살펴보는 도구와 업무 흐름을 소개합니다. 제품 소개 글에서 다룬 예시는 기능의 이해를 돕기 위한 것이며 특정 검색 순위나 노출, 사업 성과를 약속하는 자료는 아닙니다.',
+        '직접 점검해 보고 싶다면 GEO 실무서 안내에서 공개 자료와 읽는 방법을 확인하세요. 기존 소개 글과 새 소식의 내용이 다를 때는 먼저 두 글의 날짜를 비교하고, 현재 서비스 범위는 공식 서비스 안내를 기준으로 확인하는 편이 좋습니다. 프로젝트마다 필요한 언어, 시장, 매체와 일정은 다를 수 있습니다.'
+      ],
+      links: [['/services/', '현재 서비스 범위 보기'], ['/about/', '회사와 사업장 정보 보기']]
+    },
+    en: {
+      title: 'What you will find in Company News',
+      paragraphs: [
+        'This section collects ITING Communications announcements, GEO Inside updates, and information about our books and public resources. Each post shows when it was published, so readers can distinguish a product introduction from current service information.',
+        'If you are new to ITING, start with the company and service pages. GEO marketing looks at how AI answers mention a brand and cite sources. Performance marketing focuses on running and measuring paid campaigns. Event planning and operations are a separate service with a different scope.',
+        'GEO Inside updates describe the workflow for defining customer questions and reviewing brand mentions and citations. Product examples explain how the tools are used; they are not promises of rankings, visibility or commercial outcomes.',
+        'For a hands-on overview, look for the GEO book announcement and its links to the published resources. When an announcement differs from an older introduction, compare the publication dates and use the current service page to check the scope before discussing a project.'
+      ],
+      links: [['/en/services/', 'Explore current services'], ['/en/about/', 'Company and office information']]
+    }
+  }
+};
+
 function categoryGuide(active, locale = 'ko') {
+  const overview = overviewGuides[active]?.[locale];
+  if (overview) {
+    const links = overview.links ? '<ul>'+overview.links.map(([href, label]) => '<li><a href="'+escapeHtml(href)+'">'+escapeHtml(label)+'</a></li>').join('')+'</ul>' : '';
+    return '<section class="category-guide article-body" aria-labelledby="category-guide-heading"><h2 id="category-guide-heading">'+escapeHtml(overview.title)+'</h2>'+overview.paragraphs.map(text=>'<p>'+escapeHtml(text)+'</p>').join('')+links+'</section>';
+  }
   const guide = categoryGuides[active]?.[locale];
   if (!guide) return '';
   const prefix = locale === 'en' ? '/en' : '';
-  return '<section class="category-guide article-body" aria-labelledby="category-guide-heading"><h2 id="category-guide-heading">'+escapeHtml(guide.title)+'</h2><p>'+escapeHtml(guide.intro)+'</p><ol>'+guide.steps.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ol><p>'+escapeHtml(guide.note)+'</p><ul><li><a href="'+prefix+'/blog/ai-visibility-repeat-measurement/">'+(locale==='en'?'Why one AI search measurement is not enough':'AI 검색 순위, 한 번의 측정으로 성과를 판단하지 마세요')+'</a></li><li><a href="'+prefix+'/blog/ai-search-crawlers-training-controls/">'+(locale==='en'?'AI search access and model training are different controls':'AI 검색 노출과 AI 학습 허용, 같은 설정이 아닙니다')+'</a></li></ul></section>';
+  const updated = guide.updated ? '<p class="blog-meta">'+(locale==='en'?'Guide updated: ':'가이드 업데이트: ')+'<time datetime="'+escapeHtml(guide.updated)+'">'+escapeHtml(guide.updated)+'</time></p>' : '';
+  return '<section class="category-guide article-body" aria-labelledby="category-guide-heading"><h2 id="category-guide-heading">'+escapeHtml(guide.title)+'</h2>'+updated+'<p>'+escapeHtml(guide.intro)+'</p><ol>'+guide.steps.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ol><p>'+escapeHtml(guide.note)+'</p><ul><li><a href="'+prefix+'/blog/ai-visibility-repeat-measurement/">'+(locale==='en'?'Why one AI search measurement is not enough':'AI 검색 순위, 한 번의 측정으로 성과를 판단하지 마세요')+'</a></li><li><a href="'+prefix+'/blog/ai-search-crawlers-training-controls/">'+(locale==='en'?'AI search access and model training are different controls':'AI 검색 노출과 AI 학습 허용, 같은 설정이 아닙니다')+'</a></li></ul></section>';
 }
 
 function blogShell({ articles, active = 'all', title, description, isReview = false, locale = 'ko' }) {
@@ -269,7 +322,32 @@ function blogShell({ articles, active = 'all', title, description, isReview = fa
   const koreanUrl = `${siteUrl}${localPath}`;
   const englishUrl = `${siteUrl}/en${localPath}`;
   const alternates = isReview ? '' : `<link rel="alternate" hreflang="ko" href="${koreanUrl}"><link rel="alternate" hreflang="en" href="${englishUrl}"><link rel="alternate" hreflang="x-default" href="${koreanUrl}">`;
-  return `<!doctype html><html lang="${english ? 'en' : 'ko'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#02103a"><title>${escapeHtml(title)} | ITING Insights</title><meta name="description" content="${escapeHtml(description)}">${robots}${isReview ? '' : `<link rel="canonical" href="${siteUrl}${canonicalPath}">${alternates}`}<link rel="alternate" type="application/rss+xml" title="ITING Insights" href="${english ? '/en/feed.xml' : '/feed.xml'}"><meta property="og:type" content="website"><meta property="og:locale" content="${english ? 'en_US' : 'ko_KR'}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}">${isReview ? '' : `<meta property="og:url" content="${siteUrl}${canonicalPath}">`}<meta property="og:image" content="${siteUrl}/assets/logo.png"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/styles.css"></head><body>${siteHeader(locale, english ? localPath : `/en${localPath}`)}${isReview ? '<div class="review-ribbon">PRIVATE REVIEW · 공개 전 초안 포함</div>' : ''}<section class="blog-profile"><div class="container blog-profile-inner"><div><p class="kicker">ITING INSIGHTS</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p></div><div class="blog-profile-seal" aria-hidden="true">ITING</div></div></section><main class="container blog-shell">${filterNav(active, locale)}${categoryGuide(active, locale)}${articleList(articles, locale)}</main>${siteFooter(locale)}</body></html>`;
+  const canonical = `${siteUrl}${canonicalPath}`;
+  const collection = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: locale,
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    publisher: { '@id': `${siteUrl}/#organization` },
+  };
+  const guideUpdated = categoryGuides[active]?.[locale]?.updated;
+  if (guideUpdated) collection.dateModified = guideUpdated;
+  if (articles.length) {
+    collection.mainEntity = {
+      '@type': 'ItemList',
+      numberOfItems: articles.length,
+      itemListElement: articles.map((article, index) => ({
+        '@type': 'ListItem', position: index + 1, name: article.meta.title,
+        url: `${siteUrl}${articlePath(article, locale)}`,
+      })),
+    };
+  }
+  const structuredData = isReview ? '' : `<script type="application/ld+json">${JSON.stringify(collection).replaceAll('<', '\\u003c')}</script>`;
+  return `<!doctype html><html lang="${english ? 'en' : 'ko'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#02103a"><title>${escapeHtml(title)} | ITING Insights</title><meta name="description" content="${escapeHtml(description)}">${robots}${isReview ? '' : `<link rel="canonical" href="${siteUrl}${canonicalPath}">${alternates}`}<link rel="alternate" type="application/rss+xml" title="ITING Insights" href="${english ? '/en/feed.xml' : '/feed.xml'}"><meta property="og:type" content="website"><meta property="og:site_name" content="ITING Communications"><meta property="og:locale" content="${english ? 'en_US' : 'ko_KR'}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}">${isReview ? '' : `<meta property="og:url" content="${siteUrl}${canonicalPath}">`}<meta property="og:image" content="${siteUrl}/assets/logo.png"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/styles.css">${structuredData}</head><body>${siteHeader(locale, english ? localPath : `/en${localPath}`)}${isReview ? '<div class="review-ribbon">PRIVATE REVIEW · 공개 전 초안 포함</div>' : ''}<section class="blog-profile"><div class="container blog-profile-inner"><div><p class="kicker">ITING INSIGHTS</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p></div><div class="blog-profile-seal" aria-hidden="true">ITING</div></div></section><main class="container blog-shell">${filterNav(active, locale)}${categoryGuide(active, locale)}${articleList(articles, locale)}</main>${siteFooter(locale)}</body></html>`;
 }
 
 function latestSection(articles, locale = 'ko') {

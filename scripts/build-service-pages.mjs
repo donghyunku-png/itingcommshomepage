@@ -5,7 +5,7 @@ import { headOfficeAddress, officeLocations, officeText } from './company-locati
 const site = 'https://www.itingcomms.com';
 const esc = (value = '') => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const json = value => JSON.stringify(value).replaceAll('<', '\\u003c');
-const org = { '@type': 'Organization', '@id': `${site}/#organization`, name: 'ITING Communications Inc.', alternateName: ['주식회사 아이팅커뮤니케이션즈', '아이팅커뮤니케이션즈', 'ITING Communications'], url: `${site}/`, logo: `${site}/assets/logo.png`, email: 'sales@itingcomms.com', address: headOfficeAddress, location: officeLocations };
+const org = { '@type': 'Organization', '@id': `${site}/#organization`, name: 'ITING Communications', legalName: '주식회사 아이팅커뮤니케이션즈', alternateName: ['아이팅커뮤니케이션즈', 'ITING Communications Inc.'], url: `${site}/`, logo: `${site}/assets/logo.png`, email: 'sales@itingcomms.com', address: headOfficeAddress, location: officeLocations };
 const officialSources = [
   ['Google Search Central: Optimizing your website for generative AI features', 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide'],
   ['OpenAI: Overview of OpenAI Crawlers', 'https://developers.openai.com/api/docs/bots'],
