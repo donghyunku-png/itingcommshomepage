@@ -28,6 +28,16 @@ for (const url of urls) {
   assert.deepEqual(links.filter(l=>l.rel==='canonical').map(l=>l.href),[url],`${pathname}: self canonical`);
   const en = pathname.startsWith('/en/');
   const koPath = en ? pathname.slice(3) : pathname;
+  const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1] || '';
+  const confirmationLink = [...footer.matchAll(/<a\b([^>]*)>([^<]+)<\/a>/g)]
+    .find(([, anchor]) => attrs(anchor).href === `${en ? '/en' : ''}/about/#venture-enterprise`);
+  assert.equal(confirmationLink?.[2], en ? 'Venture Enterprise Confirmation' : '벤처기업 확인', `${pathname}: footer confirmation link`);
+  assert(!/혁신성장유형|Innovation Growth/.test(footer), `${pathname}: keep the subtype out of the footer`);
+  if (koPath === '/about/') {
+    const venture = html.match(/<section [^>]*id="venture-enterprise">([\s\S]*?)<\/section>/);
+    assert(venture && venture.index < html.indexOf('id="research-institute"'), `${pathname}: confirmation before research institute`);
+    assert(venture[1].includes(en ? 'Innovation Growth' : '혁신성장유형'), `${pathname}: show the subtype in the body`);
+  }
   const expected = {ko:`${site}${koPath}`,en:`${site}/en${koPath}`,'x-default':`${site}${koPath}`};
   for (const [lang,href] of Object.entries(expected)) assert(links.some(l=>l.rel==='alternate'&&l.hreflang===lang&&l.href===href),`${pathname}: ${lang} alternate`);
   assert(html.includes(`<html lang="${en?'en':'ko'}"`),`${pathname}: document language`);

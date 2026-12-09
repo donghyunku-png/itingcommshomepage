@@ -130,7 +130,7 @@ function siteHeader(locale = 'ko', alternatePath = '') {
 
 function siteFooter(locale = 'ko') {
   const english = locale === 'en';
-  return `<footer class="site-footer"><div class="footer-bottom container"><p>© 2026 ITING Communications Inc.</p><p><a href="${english ? '/en/privacy.html' : '/privacy.html'}">${english ? 'Privacy Policy' : '개인정보처리방침'}</a> · <a href="${english ? '/en/terms.html' : '/terms.html'}">${english ? 'Terms of Use' : '이용약관'}</a></p></div></footer>`;
+  return `<footer class="site-footer"><div class="footer-bottom container"><p>© 2026 ITING Communications Inc.</p><p><a href="${english ? '/en/privacy.html' : '/privacy.html'}">${english ? 'Privacy Policy' : '개인정보처리방침'}</a> · <a href="${english ? '/en/terms.html' : '/terms.html'}">${english ? 'Terms of Use' : '이용약관'}</a> · <a href="${english ? '/en' : ''}/about/#venture-enterprise">${english ? 'Venture Enterprise Confirmation' : '벤처기업 확인'}</a></p></div></footer>`;
 }
 
 const articlePath = (article, locale = 'ko') => {
@@ -376,6 +376,7 @@ function renderEnglish(source, file) {
     html = html.replaceAll('href="/services/', 'href="/en/services/').replaceAll('href="/about/', 'href="/en/about/');
     html = html.replaceAll('href="/blog/', 'href="/en/blog/').replaceAll('href="/feed.xml"', 'href="/en/feed.xml"');
   } else {
+    html = html.replace('href="/about/#venture-enterprise"', 'href="/en/about/#venture-enterprise"');
     html = html.replace(`<link rel="canonical" href="https://www.itingcomms.com/${file}">`, `<link rel="canonical" href="https://www.itingcomms.com/en/${file}">`);
     html = html.replace(`<meta property="og:url" content="https://www.itingcomms.com/${file}">`, `<meta property="og:url" content="https://www.itingcomms.com/en/${file}">`);
     html = html.replace(`"item":"https://www.itingcomms.com/${file}"`, `"item":"https://www.itingcomms.com/en/${file}"`);
