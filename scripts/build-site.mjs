@@ -143,7 +143,6 @@ function articleActions(locale, canonical) {
       <div class="article-actions-group" role="group" aria-labelledby="article-vote-label">
         <span id="article-vote-label">${english ? 'Was this article helpful?' : '이 글이 도움이 되었나요?'}</span>
         <button type="button" data-article-vote="up" aria-pressed="false"><span aria-hidden="true">👍</span> ${english ? 'Helpful' : '도움 됐어요'}</button>
-        <button type="button" data-article-vote="down" aria-pressed="false"><span aria-hidden="true">👎</span> ${english ? 'Not helpful' : '아쉬워요'}</button>
       </div>
       <div class="article-actions-group" role="group" aria-label="${english ? 'Share this article' : '이 글 공유하기'}">
         <button type="button" data-article-share hidden>${english ? 'Share' : '공유하기'}</button>

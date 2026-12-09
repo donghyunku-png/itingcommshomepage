@@ -11,7 +11,7 @@
   const url = input.value;
   const key = 'iting_article_vote_v1:' + new URL(url).pathname;
   let vote = '';
-  try { vote = localStorage.getItem(key) || ''; } catch {}
+  try { vote = localStorage.getItem(key) === 'up' ? 'up' : ''; } catch {}
 
   function renderVote() {
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.articleVote === vote));

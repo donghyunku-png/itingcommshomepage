@@ -10,7 +10,7 @@ for (const [prefix, pages] of [['', slugs], ['en/', englishSlugs]]) {
     const html = await read(path + 'index.html');
     assert.equal((html.match(/data-article-actions hidden/g) || []).length, 1, path);
     assert.match(html, /data-article-vote="up" aria-pressed="false"/);
-    assert.match(html, /data-article-vote="down" aria-pressed="false"/);
+    assert.doesNotMatch(html, /data-article-vote="down"/);
     assert.ok(html.includes('readonly value="https://www.itingcomms.com/' + path + '"'));
     assert.ok(html.includes('<script src="/js/article-actions.js" defer></script>'));
   }
@@ -29,9 +29,8 @@ function page({ lang = 'ko', slug = 'one', deny = false, shareError } = {}) {
   const input = { value: 'https://www.itingcomms.com' + path, focus() { this.focused = true; }, select() { this.selected = true; } };
   const fallback = element({ querySelector: () => input });
   const up = element({ dataset: { articleVote: 'up' } });
-  const down = element({ dataset: { articleVote: 'down' } });
   const share = element(), copy = element(), status = element();
-  const panel = element({ querySelectorAll: () => [up, down], querySelector: (key) => ({
+  const panel = element({ querySelectorAll: () => [up], querySelector: (key) => ({
     '[data-article-share]': share, '[data-article-copy]': copy,
     '[data-article-link-fallback]': fallback, '[role="status"]': status
   })[key] });
@@ -44,7 +43,7 @@ function page({ lang = 'ko', slug = 'one', deny = false, shareError } = {}) {
     }
   };
   vm.runInNewContext(code, context);
-  return { up, down, share, copy, input, fallback, panel, context };
+  return { up, share, copy, input, fallback, panel, context };
 }
 
 let p = page();
@@ -53,12 +52,9 @@ p.up.click();
 assert.equal(p.up.attributes['aria-pressed'], 'true');
 p = page();
 assert.equal(p.up.attributes['aria-pressed'], 'true');
-p.down.click();
+assert.equal(page({ slug: 'two' }).up.attributes['aria-pressed'], 'false');
+p.up.click();
 assert.equal(p.up.attributes['aria-pressed'], 'false');
-assert.equal(p.down.attributes['aria-pressed'], 'true');
-assert.equal(page({ slug: 'two' }).down.attributes['aria-pressed'], 'false');
-p.down.click();
-assert.equal(p.down.attributes['aria-pressed'], 'false');
 assert.equal(storage.size, 0);
 p = page({ lang: 'en' });
 await p.copy.click();
