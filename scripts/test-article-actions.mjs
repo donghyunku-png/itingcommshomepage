@@ -12,7 +12,7 @@ for (const [prefix, pages] of [['', slugs], ['en/', englishSlugs]]) {
     assert.match(html, /data-article-vote="up" aria-pressed="false"/);
     assert.doesNotMatch(html, /data-article-vote="down"/);
     assert.ok(html.includes('readonly value="https://www.itingcomms.com/' + path + '"'));
-    assert.ok(html.includes('<script src="/js/article-actions.js" defer></script>'));
+    assert.ok(html.includes('<script src="/js/article-actions.js?v=3" defer></script>'));
   }
   assert.doesNotMatch(await read(prefix + 'blog/index.html'), /data-article-actions/);
 }

@@ -156,7 +156,7 @@ function articleActions(locale, canonical, slug) {
       <input type="url" readonly value="${escapeHtml(canonical)}">
     </label>
     <p class="article-actions-status" role="status"></p>
-  </section><script src="/js/article-actions.js" defer></script>`;
+  </section><script src="/js/article-actions.js?v=3" defer></script>`;
 }
 
 function articlePage(article, locale = 'ko') {

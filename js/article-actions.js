@@ -79,6 +79,7 @@
         else status.textContent = english ? 'Choice saved in this browser.' : '이 브라우저에 선택을 저장했어요.';
       });
     }
+    renderVote();
   }
 
   async function copyLink() {
@@ -104,6 +105,5 @@
       }
     });
   }
-  renderVote();
   panel.hidden = false;
 })();
