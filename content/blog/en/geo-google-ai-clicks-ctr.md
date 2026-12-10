@@ -5,7 +5,7 @@ category: "GEO"
 description: "A practical one-URL workflow for comparing Google’s new generative AI clicks and CTR with brand mentions and page citations from repeatable GEO tests."
 author: "ITING Communications"
 published: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-10"
 image: "/assets/blog/geo-google-ai-clicks-ctr/hero.webp"
 image_alt: "Speech bubbles with a cited document alongside a cursor clicking a web page"
 image_caption: "AI-generated concept illustration. It is not a Search Console screenshot."
@@ -15,6 +15,7 @@ draft: false
 sources:
 - Google Search Central: Generative AI performance reporting updates | https://developers.google.com/search/blog/2026/12/search-generative-ai-insights
 - Google official blog: New Search and Discover capabilities | https://blog.google/products-and-platforms/products/search/discovery-updates-insights/
+- Google Search Central: Generative AI performance in the Search Console API | https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms
 ---
 
 # Google’s AI Search Click-Through Rate Is Not Your Brand Citation Rate
@@ -37,3 +38,7 @@ Suppose Search Console shows 1,000 impressions and 20 clicks for a page. That is
 The **query groups** in Insights, rolling out to some properties first, group related search topics. For groups with more than 100 impressions, Google shows impression share as one of five ranges. Do not read those ranges as exact citation rates or as a list of individual users’ prompts. [1]
 
 A useful monthly report puts **Google clicks and CTR for one URL** next to **brand mentions and official-URL citations from your fixed questions**. Track outcomes such as inquiries and purchases separately in site analytics.
+
+## December 9 update: You can now query these metrics through the API
+
+Set `scope: generativeAi` in the Search Analytics API to retrieve impressions, clicks and CTR for Google’s generative AI features. This scope does not provide individual queries or average position. The default overall figures already include generative AI performance, so don’t add the two totals together. These metrics do not measure brand citations or activity in the Gemini app. [3]

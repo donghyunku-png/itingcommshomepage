@@ -5,7 +5,7 @@ category: "GEO"
 description: "Search Console이 새로 제공하는 생성형 AI 클릭·CTR과 GEO 반복 측정의 브랜드 언급·URL 인용을 같은 페이지에서 따로 확인하는 실무 방법입니다."
 author: "아이팅커뮤니케이션즈"
 published: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-10"
 image: "/assets/blog/geo-google-ai-clicks-ctr/hero.webp"
 image_alt: "왼쪽의 말풍선과 인용 문서, 오른쪽의 웹페이지를 클릭하는 화살표를 나란히 그린 그림"
 image_caption: "AI 생성 개념 일러스트. 실제 Search Console 화면이 아닙니다."
@@ -15,6 +15,7 @@ draft: false
 sources:
 - Google Search Central: 생성형 AI 성과 보고서 변경 | https://developers.google.com/search/blog/2026/12/search-generative-ai-insights
 - Google 공식 블로그: Search와 Discover의 새 기능 | https://blog.google/products-and-platforms/products/search/discovery-updates-insights/
+- Google Search Central: Search Console API의 생성형 AI 실적 조회 | https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms
 ---
 
 # 구글 AI 검색 클릭률, 브랜드 인용률과 어떻게 다를까?
@@ -37,3 +38,7 @@ sources:
 일부 속성에 순차 제공되는 **Insights의 질문군**은 비슷한 검색 주제를 묶어 보는 기능입니다. 노출이 100회를 넘는 질문군의 노출 점유율도 다섯 구간으로 표시됩니다. 이 구간을 정확한 인용률이나 개별 사용자의 질문 목록으로 읽지 마세요. [1]
 
 월간 보고에는 **같은 URL의 Google 클릭·CTR**과 **고정 질문 표본의 브랜드 언급·공식 URL 인용**을 나란히 두면 됩니다. 결제·문의 같은 성과는 사이트 분석에서 별도로 확인하세요.
+
+## 12월 9일 업데이트: API로도 조회할 수 있습니다
+
+Search Analytics API에서 `scope: generativeAi`를 지정하면 생성형 AI 기능의 노출·클릭·CTR을 가져올 수 있습니다. 이 범위에서는 개별 검색어와 평균 게재순위를 제공하지 않습니다. 기본 전체 실적에 이미 생성형 AI 실적이 포함되므로 둘을 합산하지 마세요. 이 데이터 역시 브랜드 인용률이나 Gemini 앱의 실적이 아닙니다. [3]
