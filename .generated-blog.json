@@ -1,5 +1,6 @@
 {
   "slugs": [
+    "china-geo-repeat-visibility-case",
     "geo-samsung-modexus-deal-status",
     "geo-weekly-observation-incheon-03",
     "geo-yuanbao-searchpro-retrieval-citations",
@@ -28,6 +29,7 @@
     "iting-communications-introduction"
   ],
   "englishSlugs": [
+    "china-geo-repeat-visibility-case",
     "geo-samsung-modexus-deal-status",
     "geo-weekly-observation-incheon-03",
     "geo-yuanbao-searchpro-retrieval-citations",

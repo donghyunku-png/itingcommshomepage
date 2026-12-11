@@ -5,7 +5,7 @@ category: "Company News"
 description: "GEO Inside is a GEO solution developed by ITING Communications. It examines brand mentions and sources in AI answers and identifies areas to improve website information and content."
 author: "ITING Communications (developer of GEO Inside)"
 published: "2026-11-09"
-updated: "2026-11-09"
+updated: "2026-12-11"
 draft: false
 sources:
 ---
@@ -39,6 +39,17 @@ For example, if key product specifications appear only in images, that informati
 The work begins with deciding which questions to measure. The brand's website, main products and strengths, target customers, competitors and language used by actual customers inform the design of observation questions. Questions containing a brand name and general recommendation questions serve different purposes and are interpreted separately.
 
 A reviewer examines the observations and organizes actionable recommendations and priorities. Marketing, PR and website teams can use those findings to discuss the scope of work. Content production, website development or changes, and PR execution are discussed separately from the diagnostic work.
+
+### What a page-level improvement brief looks like
+
+We use GEO Inside to review AI answers and cited sources, then prepare a brief for the pages that need work. The example below is fictional and does not show customer data.
+
+| Observation | Proposed change | Implementation and acceptance |
+|---|---|---|
+| Product-selection answers omit model compatibility | Add a visible HTML table of supported models and exceptions to the official product page, with the effective date and authoritative reference | ITING helps implement approved changes, or hands over the proposed copy, placement and acceptance criteria to the client’s web team |
+| Comparison answers lack an authoritative reference | Connect the product specification, FAQ and support pages; brief local content or media relations for gaps where independent sources would be useful | Agree on external work separately with delivery partners. Retest the same questions and distinguish mentions, recommendations, citations and factual accuracy |
+
+Official website improvements and external distribution start from the same diagnosis. Responsibilities and fees differ, and coverage, recommendations and citations are not guaranteed.
 
 ## GEO Inside as a platform
 
