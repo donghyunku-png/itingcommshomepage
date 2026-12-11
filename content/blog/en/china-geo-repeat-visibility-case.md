@@ -26,12 +26,10 @@ One AI answer can mention a brand without recommending it, and one successful qu
 
 We reviewed 45 weekly reports covering about ten months. Thirty-one rounds identified the same three AI search environments and web mode; the comparison uses 29 of those rounds, where the client and peers A, B and C all had reported figures. For discovery questions, we measured the share of observed valid answers that mentioned a brand. We averaged the three environments equally in each round, then averaged across rounds.
 
-| Brand | Average mention-rate band in shared rounds |
-|---|---:|
-| Client | 80–89% |
-| Peer A | 30–39% |
-| Peer B | 50–59% |
-| Peer C | 20–29% |
+- **Client:** 80–89%
+- **Peer A:** 30–39%
+- **Peer B:** 50–59%
+- **Peer C:** 20–29%
 
 The peers were a fixed project comparison set, not a representative sample of a market. The client led in the overall comparison, but rates were lower in later rounds and another brand led in some environments. Question mixes and answer counts could also vary between rounds. These figures are not market share, recommendation or citation rates, commercial results, or an estimate of the campaign's causal effect.
 
@@ -56,11 +54,9 @@ A brand may appear in a compatibility answer that omits which models fit. That c
 
 An answer can name a brand and correctly warn about a limitation. Classify valid brand-mentioning answers as positive, neutral, critical or mixed, and review material claims and sources separately. Do not include answers that never mention the brand in the sentiment denominator.
 
-| What we observed | First action | Follow-up |
-|---|---|---|
-| Wrong or outdated information | Check the official evidence and effective date, then correct relevant public material | Run comparable questions and check if the error recurs |
-| A valid caveat without enough context | Keep the caveat and clarify who it applies to, exceptions and decision criteria | Check that the caveat and its scope stay accurate |
-| Substantiated criticism or an unverifiable claim | Route genuine problems to the responsible team; mark unresolved claims as unverified | Track resolution and whether future answers cite verifiable evidence |
+- **Wrong or outdated information:** First action: Check the official evidence and effective date, then correct relevant public material Follow-up: Run comparable questions and check if the error recurs
+- **A valid caveat without enough context:** First action: Keep the caveat and clarify who it applies to, exceptions and decision criteria Follow-up: Check that the caveat and its scope stay accurate
+- **Substantiated criticism or an unverifiable claim:** First action: Route genuine problems to the responsible team; mark unresolved claims as unverified Follow-up: Track resolution and whether future answers cite verifiable evidence
 
 Read the original article or review and check when it was written. Request a correction with evidence for factual errors; send genuine customer issues to the team that can resolve them. Invite people with real experiences to leave honest feedback, without selecting only happy customers or making any reward conditional on a positive review.
 

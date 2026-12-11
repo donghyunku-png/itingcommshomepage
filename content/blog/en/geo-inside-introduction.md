@@ -42,12 +42,12 @@ A reviewer examines the observations and organizes actionable recommendations an
 
 ### What a page-level improvement brief looks like
 
+We use four checks to assign different work: **mentions** guide distribution of accurate facts; **positive assessments and recommendations** guide the evidence needed for comparison; **question coverage** guides page-by-page content updates; and **criticism** calls for source review, factual correction, or issue resolution. A positive comment is not the same as a recommendation.
+
 We use GEO Inside to review AI answers and cited sources, then prepare a brief for the pages that need work. The example below is fictional and does not show customer data.
 
-| Observation | Proposed change | Implementation and acceptance |
-|---|---|---|
-| Product-selection answers omit model compatibility | Add a visible HTML table of supported models and exceptions to the official product page, with the effective date and authoritative reference | ITING helps implement approved changes, or hands over the proposed copy, placement and acceptance criteria to the client’s web team |
-| Comparison answers lack an authoritative reference | Connect the product specification, FAQ and support pages; brief local content or media relations for gaps where independent sources would be useful | Agree on external work separately with delivery partners. Retest the same questions and distinguish mentions, recommendations, citations and factual accuracy |
+- **Product-selection answers omit model compatibility:** Proposed change: Add a visible HTML table of supported models and exceptions to the official product page, with the effective date and authoritative reference Implementation and acceptance: ITING helps implement approved changes, or hands over the proposed copy, placement and acceptance criteria to the client’s web team
+- **Comparison answers lack an authoritative reference:** Proposed change: Connect the product specification, FAQ and support pages; brief local content or media relations for gaps where independent sources would be useful Implementation and acceptance: Agree on external work separately with delivery partners. Retest the same questions and distinguish mentions, recommendations, citations and factual accuracy
 
 Official website improvements and external distribution start from the same diagnosis. Responsibilities and fees differ, and coverage, recommendations and citations are not guaranteed.
 
