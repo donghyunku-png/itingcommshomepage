@@ -13,6 +13,7 @@ image_width: "1536"
 image_height: "864"
 draft: false
 tables: true
+link_citations: true
 sources:
 - Korean Ministry of Science and ICT announcement | https://www.korea.kr/news/policyNewsView.do?newsId=148977036
 - Pickle’s Korean app listing | https://play.google.com/store/apps/details?gl=KR&hl=ko&id=com.pickle.client

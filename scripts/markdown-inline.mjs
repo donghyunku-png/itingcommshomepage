@@ -12,14 +12,23 @@ const linkKind = (url) => {
   return null;
 };
 
-export function renderInline(value = '') {
+export function renderInline(value = '', { citations = [], citationPrefix = 'Source' } = {}) {
+  const formatText = (value) => {
+    const formatted = renderText(value);
+    return citations.length ? formatted.replace(/\[([1-9]\d{0,2})\]/g, (raw, number) => {
+      const [label, url] = citations[Number(number) - 1] ?? [];
+      if (!url || linkKind(url) !== 'external') return raw;
+      const accessibleLabel = escapeHtml(citationPrefix + ' ' + number + ': ' + label);
+      return '<sup class="article-citation"><a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + accessibleLabel + '" title="' + accessibleLabel + '">[' + number + ']</a></sup>';
+    }) : formatted;
+  };
   const source = String(value);
   const token = /`([^`\n]+)`|\[([^\]\n]+)\]\(([^)\s]+)\)/g;
   let output = '';
   let cursor = 0;
 
   for (const match of source.matchAll(token)) {
-    output += renderText(source.slice(cursor, match.index));
+    output += formatText(source.slice(cursor, match.index));
     if (match[1] !== undefined) {
       output += `<code>${escapeHtml(match[1])}</code>`;
     } else {
@@ -32,5 +41,5 @@ export function renderInline(value = '') {
     cursor = match.index + match[0].length;
   }
 
-  return output + renderText(source.slice(cursor));
+  return output + formatText(source.slice(cursor));
 }

@@ -13,6 +13,7 @@ image_width: "1536"
 image_height: "864"
 draft: false
 tables: true
+link_citations: true
 sources:
 - 과학기술정보통신부 모두의 AI 발표 | https://www.korea.kr/news/policyNewsView.do?newsId=148977036
 - Pickle 개발사의 국내 앱 안내 | https://play.google.com/store/apps/details?gl=KR&hl=ko&id=com.pickle.client
