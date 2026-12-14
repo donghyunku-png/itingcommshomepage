@@ -1,0 +1,61 @@
+[
+  {
+    "id": "everyones-ai",
+    "label": "AI",
+    "title": {
+      "ko": "모두의 AI, 같은 이름인데 뭐가 다를까?",
+      "en": "Everyone’s AI: same name, different services?"
+    },
+    "description": {
+      "ko": "전화·카카오톡·TV에서 만나는 세 가지 AI의 차이를 살펴봅니다.",
+      "en": "Three AI services, through phone calls, KakaoTalk, and television."
+    },
+    "image": "/assets/blog/geo-korea-ai-assistants-where-actions-stop/hero.jpg",
+    "posts": {
+      "YouTube": "https://www.youtube.com/shorts/cASWfU7jas0",
+      "TikTok": "https://www.tiktok.com/@itingcomms/video/7718955514306039061",
+      "Threads": "https://www.threads.com/@itingcomms/post/Dg6MGNhgStd",
+      "X": "https://x.com/Itingcomms/status/2132275351455957263",
+      "Facebook": "https://www.facebook.com/reel/2260541248210061/"
+    },
+    "imageSize": [
+      1536,
+      864
+    ]
+  },
+  {
+    "id": "seoul-day-pass",
+    "label": "LIFE",
+    "title": {
+      "ko": "서울 지하철, 몇 번 타야 1일권이 이득일까?",
+      "en": "When is a Seoul subway day pass worth it?"
+    },
+    "description": {
+      "ko": "기본요금이 따로 찍히는 승차 횟수로 1일권과 일반 교통카드를 비교합니다.",
+      "en": "Compare a day pass with paying the base fare for each separately charged trip."
+    },
+    "posts": {
+      "TikTok": "https://www.tiktok.com/@itingcomms/video/7718955435155279125"
+    }
+  },
+  {
+    "id": "stop-the-scroll",
+    "label": "MARKETING",
+    "title": {
+      "ko": "스크롤을 멈추게 하는 광고, 어떻게 만들까?",
+      "en": "Boring Ads Get Ignored: How to Stop the Scroll"
+    },
+    "description": {
+      "ko": "기존 홈페이지에서 소개한 광고 크리에이티브 쇼츠를 여기서 다시 볼 수 있습니다.",
+      "en": "Watch the advertising creative Short previously featured on our homepage."
+    },
+    "posts": {
+      "YouTube": "https://www.youtube.com/shorts/VZtG0tHTukE"
+    },
+    "image": "/assets/social/creative.jpg",
+    "imageSize": [
+      480,
+      360
+    ]
+  }
+]

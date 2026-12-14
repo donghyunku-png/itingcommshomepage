@@ -116,3 +116,14 @@ for (const url of urls) {
   }
 }
 console.log('Audit regression tests passed: public brand, collection markup and pre-rendered category text.');
+
+for (const prefix of ['', '/en']) {
+  const home = await htmlFor(prefix + '/');
+  const social = await htmlFor(prefix + '/social/');
+  const post = social.match(/<article class="social-card">[\s\S]*?<\/article>/g) ?? [];
+  assert(home.includes(`href="${prefix}/social/"`) && !/id="media"|youtube-nocookie\.com\/embed\/VZtG0tHTukE/.test(home), 'home links to Social instead of embedding the old channel section');
+  assert(post.length >= 3 && !/<iframe/i.test(social), 'local Social cards without third-party video players');
+  assert(post[0].includes('cASWfU7jas0') && post[0].includes('7718955514306039061'), 'verified versions appear in one card');
+  assert(post.some(card => card.includes('VZtG0tHTukE')), 'former homepage video is still linked');
+}
+console.log('Social tests passed for both languages.');

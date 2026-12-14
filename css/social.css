@@ -1,0 +1,25 @@
+.social-page{background:#f6f8fc}
+.social-intro{padding-block:64px 30px}
+.social-intro h1{font-size:clamp(2.2rem,6vw,4.3rem);line-height:1.13;margin:.35em 0 .28em;letter-spacing:-.055em}
+.social-intro .lead{max-width:46rem;margin-bottom:0}
+.social-content{padding-block:22px 44px}
+.social-content h2{font-size:clamp(1.45rem,3vw,2rem);margin:0 0 18px}
+.social-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.social-card{min-width:0;border:1px solid #dfe6f3;border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column;box-shadow:0 10px 28px #17315b0c}
+.social-thumb{display:flex;align-items:center;justify-content:center;gap:14px;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(145deg,#063850,#0c6b67);color:#fff;text-decoration:none!important;font-weight:800;letter-spacing:.12em}
+.social-thumb:hover{filter:brightness(1.07)}
+.social-thumb:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.social-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.social-thumb svg{width:54px;height:54px}
+.social-thumb--stop-the-scroll{background:linear-gradient(145deg,#17274f,#394f9d)}
+.social-card-body{padding:19px;display:flex;flex-direction:column;flex:1}
+.social-card-body h3{margin:5px 0 8px;font-size:1.24rem;line-height:1.35;letter-spacing:-.02em}
+.social-card-body p:not(.kicker){margin:0 0 14px;color:#43516d;font-size:.94rem;line-height:1.55}
+.social-card-body .kicker{margin:0;font-size:.72rem}
+.social-post-links{list-style:none;padding:0;margin:auto 0 0;display:flex;flex-wrap:wrap;gap:7px}
+.social-post-links a{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border:1px solid #cfdbef;border-radius:100px;color:#17418a;background:#f5f8ff;text-decoration:none;font-size:.83rem;font-weight:700;min-height:34px}
+.social-post-links a:hover{text-decoration:underline}
+.social-page .channel-grid{margin-top:0}
+.social-page [aria-current=page]{font-weight:800}
+@media(max-width:860px){.social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.social-intro{padding-block:35px 18px}.social-grid{grid-template-columns:1fr;gap:14px}.social-content{padding-block:16px 32px}.social-page .header-inner{gap:8px;flex-wrap:wrap}.social-page .service-nav{order:3;flex-basis:100%;display:flex;gap:12px}}

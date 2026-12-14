@@ -3,6 +3,7 @@ import path from 'node:path';
 import { installGoogleTag } from './install-google-tag.mjs';
 import { renderInline } from './markdown-inline.mjs';
 import { buildServicePages } from './build-service-pages.mjs';
+import { buildSocialPages } from './build-social-pages.mjs';
 import { articleImage, imageMetadata, checkArticleImageFile, validateArticleImage } from './article-images.mjs';
 
 const root = process.cwd();
@@ -415,7 +416,7 @@ function renderEnglish(source, file) {
     html = html.replace('href="/en/" hreflang="en" lang="en" aria-label="View this page in English">EN</a>', 'href="/" hreflang="ko" lang="ko" aria-label="이 페이지를 한국어로 보기">KO</a>');
     html = html.replaceAll('href="/privacy.html"', 'href="/en/privacy.html"').replaceAll('href="/terms.html"', 'href="/en/terms.html"');
     html = html.replaceAll('href="/services/', 'href="/en/services/').replaceAll('href="/about/', 'href="/en/about/');
-    html = html.replaceAll('href="/blog/', 'href="/en/blog/').replaceAll('href="/feed.xml"', 'href="/en/feed.xml"');
+    html = html.replaceAll('href="/blog/', 'href="/en/blog/').replaceAll('href="/feed.xml"', 'href="/en/feed.xml"').replaceAll('href="/social/"', 'href="/en/social/"');
   } else {
     html = html.replace('href="/about/#venture-enterprise"', 'href="/en/about/#venture-enterprise"');
     html = html.replace(`<link rel="canonical" href="https://www.itingcomms.com/${file}">`, `<link rel="canonical" href="https://www.itingcomms.com/en/${file}">`);
@@ -600,6 +601,7 @@ await injectHomepage(reviewFlag ? articles.all : articles.published);
 await buildLocales();
 await injectHomepage(articles.englishPublished, 'en');
 const servicePaths = await buildServicePages(root, outputRoot);
-await buildDiscovery(articles.published, articles.englishPublished, servicePaths);
+const socialPaths = await buildSocialPages(root, outputRoot);
+await buildDiscovery(articles.published, articles.englishPublished, [...servicePaths, ...socialPaths]);
 await installGoogleTag(outputRoot, siteUrl, reviewFlag);
 console.log(`Built ${reviewFlag ? 'private review' : 'public'} site with ${articles.published.length} Korean, ${articles.englishPublished.length} English, and ${articles.drafts.length} draft post(s) at ${outputRoot}.`);
