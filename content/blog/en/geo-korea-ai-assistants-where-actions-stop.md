@@ -115,19 +115,11 @@ We would watch recurring purchases, travel with clear comparison criteria, and i
 
 ## AX: Putting AI assistants into real team workflows
 
-Enterprise AI transformation starts with choosing what the assistant should do and what a person should approve. For a weekly sales meeting, for example, the assistant might summarize decisions from meeting notes it is authorized to read and link to the originals. A teammate checks the next steps and due dates. Any email to a customer is reviewed before sending. One workflow with a clear finish is easier to measure than a company-wide rollout.
-
-When several assistants are involved, record which source each one used. Three models citing the same document still count as one source. Restrict access to what the task needs, and separate reading from sending, payment, or record changes. In a pilot, track **time to a verified result, how many outputs a person had to correct, and whether safeguards stopped unintended actions**. [NIST Generative AI Risk Management Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
+Start with one recurring task, such as turning meeting notes into confirmed actions. Our [Iting X AX article](/en/blog/ax-iting-x-alpha-workflow/) explains how a team can divide the work, measure the pilot and request entry to the alpha.
 
 ## AI infrastructure: Measure the time it takes to finish the job
 
-An assistant may search documents, call several models, and check another service before completing a task. A fast first token does little for a user whose stock check takes a minute or never returns. Measure the model's initial response separately from **end-to-end completion time, failure rates at peak concurrency, and cost per completed task**. A team can pilot an API first, then decide whether volume, data residency, or operating cost calls for dedicated or self-managed infrastructure. [NVIDIA inference metrics](https://docs.nvidia.com/aiperf/reference/ai-perf-metrics-reference)
-
-Inside a data center, GPU resources and the network between servers and racks have different jobs. Two 400G or 800G optics can have the same line rate and still be unsuitable for the same deployment. Check the **switch model and software version, port form factor, optical specification and reach at both ends, and cabling**. Then validate module recognition and link stability before deployment. Compliance with an Ethernet standard does not by itself guarantee compatibility with a particular switch. [IEEE 400G and 800G Ethernet standards work](https://www.ieee802.org/3/df/)
-
-**AI infrastructure: A new area of support at ITING Communications**
-
-Alongside its GEO and marketing work, ITING Communications is preparing to support optical transceivers and networking solutions for AI data centers. The proposed scope includes shortlisting optics, reviewing switch and cabling compatibility, and coordinating network design and pre-deployment validation. Product availability, on-site validation, lead times, and warranties are discussed by project after confirming equipment and vendor support conditions.
+Measure end-to-end task time and review physical connectivity as one path, from optics to fiber, patching and racks. Our [AI data center infrastructure article](/en/blog/ai-infrastructure-optics-cabling-rack-alpha/) covers configuration, validation and how to request entry to the alpha.
 
 ## GEO in practice: What happens after your brand is named?
 

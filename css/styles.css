@@ -730,3 +730,7 @@ html[data-lang="en"] [data-en]:not([data-keep]){/* swap handled by JS */}
 .article-body .article-citation{font-size:.72em;font-weight:500;line-height:1;vertical-align:super;white-space:nowrap}
 .article-body .article-citation a{display:inline-block;padding:.15em .18em;color:#215599;text-underline-offset:2px}
 .article-body .article-citation a:focus-visible{outline:2px solid #215599;outline-offset:2px;border-radius:2px}
+
+/* Alpha inquiry calls to action */
+.article-body a[href^="mailto:ax@itingcomms.com?"],.article-body a[href^="mailto:infra@itingcomms.com?"]{display:inline-flex;align-items:center;min-height:44px;padding:.38rem .95rem;margin:.4rem .3rem .4rem 0;border-radius:.65rem;background:#143c87;color:#fff;text-decoration:none;font-weight:650}
+.article-body a[href^="mailto:ax@itingcomms.com?"]:focus-visible,.article-body a[href^="mailto:infra@itingcomms.com?"]:focus-visible{outline:2px solid #2257bb;outline-offset:3px}
