@@ -80,7 +80,7 @@ function validateArticle(article, { draft = false, categoryNames = allowedCatego
   }
 }
 
-function renderMarkdown(markdown) {
+function renderMarkdown(markdown, { tables = false } = {}) {
   const lines = markdown.split('\n');
   const output = [];
   let paragraph = [];
@@ -98,7 +98,36 @@ function renderMarkdown(markdown) {
     list = [];
     listType = null;
   };
-  for (const line of lines) {
+  const tableCells = (line) => {
+    const trimmed = line?.trim() ?? '';
+    return trimmed.startsWith('|') && trimmed.endsWith('|')
+      ? trimmed.slice(1, -1).split('|').map((cell) => cell.trim())
+      : null;
+  };
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    const headers = tables && tableCells(line);
+    const separator = headers && tableCells(lines[i + 1]);
+    if (headers?.length > 1 && separator?.length === headers.length && separator.every((cell) => /^:?-{3,}:?$/.test(cell))) {
+      const row = (cells, heading = false) => '<tr>' + cells.map((cell, j) => {
+        const tag = heading || j === 0 ? 'th' : 'td';
+        const scope = heading ? ' scope="col"' : (j === 0 ? ' scope="row"' : '');
+        return `<${tag}${scope}>${inline(cell)}</${tag}>`;
+      }).join('') + '</tr>';
+      const rows = [];
+      let j = i + 2;
+      for (; j < lines.length; j += 1) {
+        const cells = tableCells(lines[j]);
+        if (cells?.length !== headers.length) break;
+        rows.push(row(cells));
+      }
+      if (rows.length) {
+        flushParagraph(); flushList();
+        output.push(`<div class="article-table" tabindex="0"><table><thead>${row(headers, true)}</thead><tbody>${rows.join('')}</tbody></table></div>`);
+        i = j - 1;
+        continue;
+      }
+    }
     if (!line.trim()) { flushParagraph(); flushList(); continue; }
     const heading = line.match(/^(#{2,3})\s+(.+)$/);
     if (heading) { flushParagraph(); flushList(); const level = heading[1].length; output.push(`<h${level}>${inline(heading[2])}</h${level}>`); continue; }
@@ -184,7 +213,7 @@ function articlePage(article, locale = 'ko') {
     ? `<span class="review-badge">${english ? 'Review draft · Do not publish' : '검토용 초안 · 공개 금지'}</span>`
     : `<time datetime="${meta.published}">${meta.published}</time>${meta.updated ? `<span>${english ? 'Updated' : '업데이트'} <time datetime="${meta.updated}">${meta.updated}</time></span>` : ''}`;
   const alternates = isDraft ? '' : `<link rel="alternate" hreflang="ko" href="${koreanUrl}"><link rel="alternate" hreflang="en" href="${englishUrl}"><link rel="alternate" hreflang="x-default" href="${koreanUrl}">`;
-  return `<!doctype html><html lang="${english ? 'en' : 'ko'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#02103a"><title>${escapeHtml(meta.title)} | ITING Insights</title><meta name="description" content="${escapeHtml(meta.description)}"><meta name="author" content="${escapeHtml(meta.author)}"><meta name="robots" content="${robots}">${canonicalLink}${alternates}<link rel="alternate" type="application/rss+xml" title="ITING Insights" href="${english ? '/en/feed.xml' : '/feed.xml'}"><meta property="og:type" content="article"><meta property="og:site_name" content="ITING Communications"><meta property="og:locale" content="${english ? 'en_US' : 'ko_KR'}"><meta property="og:title" content="${escapeHtml(meta.title)}"><meta property="og:description" content="${escapeHtml(meta.description)}">${imageMetadata(meta, siteUrl)}${isDraft ? '' : `<meta property="og:url" content="${canonical}"><meta property="article:published_time" content="${meta.published}"><meta property="article:modified_time" content="${modified}">`}<meta property="article:section" content="${escapeHtml(meta.category)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Itingcomms"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/styles.css">${schema}</head><body>${siteHeader(locale, english ? `/blog/${meta.slug}/` : `/en/blog/${meta.slug}/`)}<main class="article container"><a class="svc-link" href="${english ? '/en/blog/' : '/blog/'}">← ${english ? 'Insights' : '인사이트'}</a><p class="kicker">${escapeHtml(meta.category)}</p><h1>${escapeHtml(meta.title)}</h1><p class="article-dek">${escapeHtml(meta.description)}</p><div class="blog-meta"><span>${escapeHtml(meta.author)}</span>${articleMeta}</div>${articleImage(meta, { hero: true })}<article class="article-body">${renderMarkdown(body)}</article>${sources ? `<section class="article-sources"><h2>${english ? 'Sources' : '출처'}</h2><ol>${sources}</ol></section>` : ''}${isDraft ? '' : articleActions(locale, canonical, meta.slug)}</main>${siteFooter(locale)}</body></html>`;
+  return `<!doctype html><html lang="${english ? 'en' : 'ko'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#02103a"><title>${escapeHtml(meta.title)} | ITING Insights</title><meta name="description" content="${escapeHtml(meta.description)}"><meta name="author" content="${escapeHtml(meta.author)}"><meta name="robots" content="${robots}">${canonicalLink}${alternates}<link rel="alternate" type="application/rss+xml" title="ITING Insights" href="${english ? '/en/feed.xml' : '/feed.xml'}"><meta property="og:type" content="article"><meta property="og:site_name" content="ITING Communications"><meta property="og:locale" content="${english ? 'en_US' : 'ko_KR'}"><meta property="og:title" content="${escapeHtml(meta.title)}"><meta property="og:description" content="${escapeHtml(meta.description)}">${imageMetadata(meta, siteUrl)}${isDraft ? '' : `<meta property="og:url" content="${canonical}"><meta property="article:published_time" content="${meta.published}"><meta property="article:modified_time" content="${modified}">`}<meta property="article:section" content="${escapeHtml(meta.category)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Itingcomms"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/styles.css">${schema}</head><body>${siteHeader(locale, english ? `/blog/${meta.slug}/` : `/en/blog/${meta.slug}/`)}<main class="article container"><a class="svc-link" href="${english ? '/en/blog/' : '/blog/'}">← ${english ? 'Insights' : '인사이트'}</a><p class="kicker">${escapeHtml(meta.category)}</p><h1>${escapeHtml(meta.title)}</h1><p class="article-dek">${escapeHtml(meta.description)}</p><div class="blog-meta"><span>${escapeHtml(meta.author)}</span>${articleMeta}</div>${articleImage(meta, { hero: true })}<article class="article-body">${renderMarkdown(body, { tables: meta.tables === "true" })}</article>${sources ? `<section class="article-sources"><h2>${english ? 'Sources' : '출처'}</h2><ol>${sources}</ol></section>` : ''}${isDraft ? '' : articleActions(locale, canonical, meta.slug)}</main>${siteFooter(locale)}</body></html>`;
 }
 
 function filterNav(active = 'all', locale = 'ko') {

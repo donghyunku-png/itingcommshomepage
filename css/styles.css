@@ -706,3 +706,13 @@ html[data-lang="en"] [data-en]:not([data-keep]){/* swap handled by JS */}
 .blog-search-status{margin:.5rem 0 0;font-size:.9rem;color:#41516e}
 .blog-search-status:empty{margin:0}
 .blog-search[hidden],.blog-search [hidden],.blog-list .blog-row[hidden]{display:none}
+
+/* Responsive article comparison tables */
+.article-body .article-table{overflow-x:auto;margin:1.25rem 0 1.75rem;border:1px solid #d9e2f2;border-radius:12px}
+.article-body .article-table:focus-visible{outline:2px solid #2257bb;outline-offset:3px}
+.article-body .article-table table{width:100%;min-width:480px;border-collapse:collapse;font-size:.92rem;line-height:1.55}
+.article-body .article-table th,.article-body .article-table td{text-align:left;vertical-align:top;padding:.65rem .8rem;border-bottom:1px solid #d9e2f2}
+.article-body .article-table thead th{background:#eaf0fc;color:#122449}
+.article-body .article-table tbody th{min-width:8.2rem;font-weight:650}
+.article-body .article-table tbody tr:nth-child(even){background:#f7f9fd}
+.article-body .article-table tbody tr:last-child>*{border-bottom:0}
