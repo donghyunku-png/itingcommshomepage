@@ -34,10 +34,6 @@ sources:
 - Google merchant listing structured data | https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
 - OpenAI product feed submission guide | https://developers.openai.com/commerce/guides/submit-product-feeds
 - Google UCP checkout expansion | https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/
-- Perplexity Model Council | https://www.perplexity.ai/en-GB/hub/blog/model-council-comes-to-computer
-- Poe Script Bots official guide | https://creator.poe.com/docs/script-bots/quick-start
-- Google A2A Agent Registry documentation | https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-registry
-- OpenAI Agents SDK multi-agent guide | https://openai.github.io/openai-agents-js/guides/multi-agent/
 ---
 
 # AI assistants in Korea: What can Pickle, Muse, Gemini minis and ChatGPT dots actually do?
@@ -116,19 +112,6 @@ We would watch recurring purchases, travel with clear comparison criteria, and i
 1. **Make offers comparable.** Publish SKU/GTIN, variant, pack size, compatibility and warranty in visible text or tables, not only in images. State shipping charges, delivery conditions, return fees, discount eligibility and expiration.
 2. **Keep the page, feed and checkout consistent.** NAVER says its shopping agent considers delivery information. Where eligible, review Google Product/Offer data and Merchant Center, or an OpenAI product feed. Discoverability through a feed is separate from checkout integration. Confirm market, platform and merchant eligibility before investing in UCP or related transaction integrations. [16] [17] [18] [19]
 3. **Test channel, market and intent separately.** Start with NAVER and the official product page in Korea, actual local listings and Chinese-language product evidence in China, and country-specific pages and feeds elsewhere. Test “lowest total,” “best value with genuine part and warranty,” and “arrives in Seoul by Saturday” as separate requests. Compare the actual SKU, seller, total, evidence and purchase link against the merchant’s information. Track orders separately from mentions.
-
-## Can one service coordinate and verify several assistants?
-
-There are useful approximations. **Perplexity Model Council** and **Poe Script Bots** compare or synthesize model outputs. **Google Agent Registry and A2A** and the **OpenAI Agents SDK** provide building blocks for registering eligible agents or letting a manager delegate to specialists. Model access is not access to a consumer assistant’s personal context, data or transaction permissions. We did not verify a universal product that connects and independently checks all those consumer assistants together. [20] [21] [22] [23]
-
-We would build a **claim-verification layer**, not a model popularity contest. Start with one read-only task: identify the least expensive genuine compatible filter that can arrive by Friday, using the public web and authorized feeds.
-
-- Freeze criteria such as market, delivery area, SKU, budget and deadline; query multiple paths separately.
-- Store each claim with its source URL, observation time, SKU, total and fulfillment or discount conditions. Several agents citing the same upstream feed count as one source.
-- Verify arithmetic, units, currency and model identifiers deterministically. Resolve contradictions against a current merchant source or a read-only checkout preview. If required evidence is missing, report it as unverified rather than letting a vote decide.
-- Do not contact, book or buy without approval. Start with 30 public items labeled manually; compare with a single-model baseline on source correctness, total-price errors, appropriate abstention, cost and latency.
-
-A separate read-only commerce validation pilot is a better first step than putting this into MK BAPI’s official score. Expand to authorized interoperable agents or transactional workflows only after there is evidence of better decisions.
 
 ## AX: Putting AI assistants into real team workflows
 

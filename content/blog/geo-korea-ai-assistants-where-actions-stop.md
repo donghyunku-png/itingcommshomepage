@@ -34,10 +34,6 @@ sources:
 - Google 상품 판매 구조화 데이터 | https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
 - OpenAI 상품 피드 제출 가이드 | https://developers.openai.com/commerce/guides/submit-product-feeds
 - Google UCP 확대 발표 | https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/
-- Perplexity Model Council | https://www.perplexity.ai/en-GB/hub/blog/model-council-comes-to-computer
-- Poe Script Bots 공식 문서 | https://creator.poe.com/docs/script-bots/quick-start
-- Google A2A 에이전트 레지스트리 문서 | https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-registry
-- OpenAI Agents SDK 다중 에이전트 문서 | https://openai.github.io/openai-agents-js/guides/multi-agent/
 ---
 
 # 한국에서 쓰는 AI 비서 비교: 피클·Muse·Gemini mini·ChatGPT dot은 어디까지 대신할까?
@@ -116,19 +112,6 @@ sources:
 1. **홈페이지에 비교 가능한 값을 둡니다.** 모델명·SKU/GTIN·옵션·구성 수량·호환표·보증의 공식 기준을 이미지뿐 아니라 HTML 텍스트와 표로도 제공합니다. 가격 외에 배송비·도착 조건·반품비·할인 자격과 만료일을 적습니다.
 2. **상세페이지·상품 피드·결제 직전 화면을 맞춥니다.** 한국 네이버 쇼핑앱은 배송지와 배송 정보를 조건에 반영한다고 안내합니다. Google의 Product/Offer 구조화 데이터, Merchant Center 및 OpenAI 상품 피드는 적용 권한이 있는 곳에 검토합니다. 상품 발견에 쓰이는 피드 등록과 결제 연동은 별개의 단계입니다. UCP 같은 결제 연동은 대상 시장·플랫폼·판매자 적격성 확인 후 진행합니다. [16] [17] [18] [19]
 3. **채널과 판매 국가를 분리해 실제 질문으로 검사합니다.** 한국은 네이버와 공식몰, 중국은 해당 상품이 실제 등록된 현지 플랫폼과 중국어 제품 정보, 글로벌은 국가별 공식 URL·피드부터 봅니다. “최저가”, “정품·보증 포함 가성비”, “서울에서 토요일까지 수령”을 각각 같은 조건으로 묻고, 제시된 SKU·판매자·총액·근거·구매 링크가 공식 페이지와 맞는지 확인합니다. 언급에서 주문으로 이어졌는지는 별도 데이터로 봅니다.
-
-## 여러 AI 비서의 답을 모아 검증하는 상위 서비스가 있을까?
-
-가까운 예는 이미 있습니다. **Perplexity Model Council**과 **Poe Script Bots**는 여러 모델의 응답을 비교하거나 종합합니다. 한편 **Google Agent Registry와 A2A**, **OpenAI Agents SDK**는 권한이 있는 에이전트를 등록하고 연결하거나, 관리자 에이전트가 전문 에이전트에 일을 맡기는 기반입니다. 모델에 질문할 수 있다는 것과 소비자용 피클·Muse·dot의 개인 기록이나 예약 능력까지 사용할 수 있다는 것은 다릅니다. 이번 조사에서 그 개인용 비서들을 한 번에 연결해 독립적으로 검증하는 범용 제품은 확인하지 못했습니다. [20] [21] [22] [23]
-
-만든다면 모델이 고른 ‘우승 답변’보다 **근거가 확인된 주장**을 결과물로 삼겠습니다. 예를 들어 첫 버전은 웹·승인된 상품 피드만 읽어, ‘정품이고 금요일까지 오는 가장 저렴한 필터’를 확인하는 서비스입니다.
-
-- 먼저 시장·배송지 범위·SKU·예산·마감과 같은 조건을 고정하고, 여러 조사 경로에 같은 조건을 따로 전달합니다.
-- 응답을 **주장·출처 URL·확인 시각·SKU·총액·배송 및 할인 조건**으로 저장합니다. 세 AI가 같은 판매자 피드를 재인용했다면 독립 출처는 하나입니다.
-- 가격 합계·단위·통화·모델 번호는 코드 규칙으로 검증하고, 충돌은 최신 공식 판매자 페이지나 결제 직전 화면에서 다시 확인합니다. 배송지처럼 확인할 정보가 없으면 **판단 보류**로 표시합니다.
-- 승인 없는 연락·구매·예약은 하지 않습니다. 첫 검증은 정답을 수기로 확정한 공개 상품 30건으로 하고, 단일 모델과 비교해 **근거 정확도·총액 오류·미확인 처리·비용과 지연**이 나아지는지 봅니다.
-
-이건 MK BAPI 공식 점수와 분리한 **읽기 전용 커머스 검증 실험**으로 시작하는 게 현실적입니다. 증거를 재확인했을 때 더 정확해지는지 먼저 보고, 권한 있는 A2A나 거래 연결은 그다음에 판단하면 됩니다.
 
 ## AX: AI 비서를 실제 팀 업무에 넣으려면
 
