@@ -5,7 +5,7 @@ category: "GEO"
 description: "What can AI assistants in Korea actually do? A comparison that connects commerce GEO, enterprise AI transformation, and AI data center infrastructure."
 author: "ITING Communications"
 published: "2026-12-14"
-updated: "2026-12-14"
+updated: "2026-12-15"
 image: "/assets/blog/geo-korea-ai-assistants-where-actions-stop/hero.jpg"
 image_alt: "Paths from phone, chat, TV and document icons branch, with one ending at a calendar checkmark"
 image_caption: "AI-generated concept illustration. It does not depict a live product interface."
@@ -34,25 +34,28 @@ sources:
 - Google merchant listing structured data | https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
 - OpenAI product feed submission guide | https://developers.openai.com/commerce/guides/submit-product-feeds
 - Google UCP checkout expansion | https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/
+- SK Telecom A.ll launch announcement | https://news.sktelecom.com/233980
+- Kakao Toktok Baksa launch announcement | https://www.kakaocorp.com/page/detail/12228?lang=KOR
+- KT Ieum Cube launch coverage | https://np.newspim.com/news/view/20261215000197
 ---
 
 # AI assistants in Korea: What can Pickle, Muse, Gemini minis and ChatGPT dots actually do?
 
 “Find somewhere in Songdo for four people at 7 p.m. on Saturday.” One assistant might list three restaurants. Another might get you to the booking page. A service that can place calls might phone the restaurant and ask. Whether the restaurant actually confirms your table is a separate question.
 
-**What an assistant can do in Korea depends on where you use it, which services are connected and what permissions you grant.** This comparison is based on official guidance available on December 14, 2026. The examples are not performance rankings or results from live bookings.
+**What an assistant can do in Korea depends on where you use it, which services are connected and what permissions you grant.** This comparison includes official guidance and December 15 launch information. The examples are not performance rankings or results from live bookings.
 
 ## Modu-ui AI: Phone, KakaoTalk and TV are examples of how to get started
 
-Korea’s Ministry of Science and ICT announced **December 15 as the scheduled formal launch** of three services under the shared brand Modu-ui AI (모두의 AI), developed by consortia led by SK Telecom, Kakao and KT. Each keeps its own name and has different access points. [1]
+Korea’s Ministry of Science and ICT announced **December 15, 2026** as the launch date for Modu-ui AI (모두의 AI), a shared brand for offerings from consortia led by SK Telecom, Kakao and KT. The services differ in where you access them and what they can do. [1]
 
 | Service | Example entry point | What to check |
 | --- | --- | --- |
-| SK Telecom A. All (에이닷올) | Phone and text | Calling the AI is different from having it place a call for you. |
-| Kakao Toktok Baksa (톡톡박사) | KakaoTalk | Check which supported applications it can progress and how far. |
-| KT Ieum Cube (이음큐브) | TV and other channels | Property and shopping are examples; capabilities may vary by screen. |
+| SK Telecom A.ll (에이닷올) | Phone, text and app | You can call 1532-1000 to ask the AI a question. Texting from other carriers requires an RCS-capable device. The separate in-app feature that places calls with user approval is initially for SKT customers. [20] |
+| Kakao Toktok Baksa (톡톡박사) | KakaoTalk and PC web | Kakao announced support for KORAIL train lookup and ticket booking. [21] |
+| KT Ieum Cube (이음큐브) | Genie TV, phone, web and app | Launch coverage describes KTX train lookup. Payment and ticket issuance have not been verified by channel. [22] |
 
-KORAIL agreed to open its ticketing API to all three consortia. Which service offers train search, booking, payment or ticket issuance, and when, still needs to be checked after launch. [1] [33-second video: Three ways into Modu-ui AI](https://www.youtube.com/shorts/cASWfU7jas0)
+KORAIL opening its ticketing API does not mean train lookup, booking, payment and ticket issuance work through every channel. The table summarizes launch information; it does not represent a live ticketing test. [1] [33-second video: Three ways into Modu-ui AI](https://www.youtube.com/shorts/cASWfU7jas0)
 
 ## Everyday assistants: Pickle, Muse and Gemini Spark
 
