@@ -1,3 +1,4 @@
+import { loadPageDates, renderPageDates } from './page-dates.mjs';
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -33,7 +34,7 @@ function card(post, locale) {
     : `<svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${icons[post.id] || '<circle cx="18" cy="18" r="11"/>'}</svg><span>${esc(post.label)}</span>`;
   return `<article class="social-card"><a class="social-thumb social-thumb--${esc(post.id)}" href="${esc(topLink)}" aria-label="${esc(post.title[locale])} (${Object.keys(post.posts)[0]})" ${external}>${thumb}</a><div class="social-card-body"><p class="kicker">${esc(post.label)}</p><h3>${esc(post.title[locale])}</h3><p>${esc(post.description[locale])}</p><ul class="social-post-links" aria-label="${en ? 'Original posts' : '게시물 원본'}">${Object.entries(post.posts).map(([name,url]) => `<li><a href="${esc(url)}" ${external}>${esc(name)} <span aria-hidden="true">↗</span></a></li>`).join('')}</ul></div></article>`;
 }
-function render(posts, locale) {
+function render(posts, locale, dates) {
   const en = locale === 'en';
   const base = en ? '/en' : '';
   const title = en ? 'Official social channels' : '아이팅 공식 소셜 채널';
@@ -47,6 +48,7 @@ function render(posts, locale) {
     url,
     name: title,
     description: desc,
+    ...dates,
     inLanguage: en ? 'en' : 'ko-KR',
     isPartOf: { '@id': `${site}/#website` },
     publisher: { '@id': `${site}/#organization` },
@@ -69,12 +71,13 @@ function render(posts, locale) {
 <html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#02103a"><title>${title} | ITING Communications</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${site}${current}"><link rel="alternate" hreflang="ko" href="${site}/social/"><link rel="alternate" hreflang="en" href="${site}/en/social/"><link rel="alternate" hreflang="x-default" href="${site}/social/"><meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site}${current}"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/social.css">${structuredData}</head>
 <body class="service-page social-page"><a class="skip-link" href="#main">${en ? 'Skip to content' : '본문 바로가기'}</a>
 <header class="site-header"><div class="container header-inner"><a class="brand" href="${base}/"><img src="/assets/logo.png" alt="" width="38" height="38"><span class="brand-name">ITING Communications</span></a><nav class="service-nav" aria-label="${en ? 'Main navigation' : '주 메뉴'}"><a href="${base}/services/">${en ? 'Services' : '사업 영역'}</a><a href="${base}/blog/">${en ? 'Insights' : '인사이트'}</a><a href="${current}" aria-current="page">Social</a></nav><a class="lang-toggle" href="${en ? '/social/' : '/en/social/'}" hreflang="${en ? 'ko' : 'en'}" lang="${en ? 'ko' : 'en'}">${en ? 'KO' : 'EN'}</a></div></header>
-<main id="main"><section class="section container social-intro"><p class="kicker">ITING SOCIAL</p><h1>${title}</h1><p class="lead">${esc(desc)}</p></section>
+<main id="main"><section class="section container social-intro"><p class="kicker">ITING SOCIAL</p><h1>${title}</h1><p class="lead">${esc(desc)}</p>${renderPageDates(dates, locale)}</section>
 <section class="section container social-content" aria-labelledby="social-picks"><h2 id="social-picks">${en ? 'Featured posts' : '추천 콘텐츠'}</h2><div class="social-grid">${posts.map(post => card(post, locale)).join('')}</div></section>
 <section class="section container social-content" aria-labelledby="social-channels"><h2 id="social-channels">${en ? 'Find us on these channels' : '공식 채널 바로가기'}</h2><div class="channel-grid">${Object.entries(channels).map(([name,[url,ko,english]]) => `<a class="channel-card" href="${esc(url)}" ${external}><strong>${esc(name)} ↗</strong><span>${en ? english : ko}</span></a>`).join('')}</div></section></main>
 <footer class="site-footer"><div class="container service-footer"><p><strong>ITING Communications Inc.</strong><br><a href="mailto:sales@itingcomms.com">sales@itingcomms.com</a></p><nav aria-label="${en ? 'Footer' : '하단 메뉴'}"><a href="${base}/">${en ? 'Home' : '홈'}</a> <a href="${base}/about/">${en ? 'About' : '회사 소개'}</a> <a href="${base}/privacy.html">${en ? 'Privacy policy' : '개인정보처리방침'}</a> <a class="venture-certificate-link" href="${base}/about/#venture-enterprise">${en ? 'Venture Enterprise Certificate No. 20261209030071 (Valid Dec 9, 2026–Dec 8, 2029)' : '벤처기업 발급번호 제 20261209030071 호 (유효기간 2026.12.09~2029.12.08)'}</a></nav></div><div class="footer-bottom container">© 2026 ITING Communications Inc.</div></footer></body></html>\n`;
 }
 export async function buildSocialPages(root, outputRoot) {
+  const dates = await loadPageDates(root, 'social');
   const posts = JSON.parse(await readFile(path.join(root, 'content/social-posts.json'), 'utf8'));
   const ids = new Set(), urls = new Set();
   for (const post of posts) {
@@ -93,7 +96,7 @@ export async function buildSocialPages(root, outputRoot) {
   }
   for (const [locale, dir] of [['ko','social'],['en','en/social']]) {
     await mkdir(path.join(outputRoot, dir), { recursive: true });
-    await writeFile(path.join(outputRoot, dir, 'index.html'), render(posts, locale));
+    await writeFile(path.join(outputRoot, dir, 'index.html'), render(posts, locale, dates));
   }
   return ['/social/', '/en/social/'];
 }

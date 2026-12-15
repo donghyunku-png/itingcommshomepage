@@ -147,3 +147,20 @@ for (const prefix of ['', '/en']) {
     [item['@type'], item.position, item.name, item.description, item.url]), visible);
 }
 console.log('Social tests passed for both languages.');
+
+const pageDates = JSON.parse(await readFile(path.join(root, 'content/page-dates.json'), 'utf8'));
+for (const prefix of ['', '/en']) {
+  for (const [section, schemaType] of [['services', 'WebPage'], ['social', 'CollectionPage']]) {
+    const pathname = `${prefix}/${section}/`;
+    const html = await htmlFor(pathname);
+    const node = schemas(html).find(item => item['@type'] === schemaType && item.url === site + pathname);
+    const dates = pageDates[section];
+    assert.equal(node?.datePublished, dates.datePublished, `${pathname}: published schema date`);
+    assert.equal(node?.dateModified, dates.dateModified, `${pathname}: modified schema date`);
+    const visible = html.match(/<p class="page-dates">([\s\S]*?)<\/p>/)?.[1] ?? '';
+    assert(visible.includes(prefix ? 'Published:' : '공개일:'), `${pathname}: localized published label`);
+    const expectedDates = dates.dateModified === dates.datePublished ? [dates.datePublished] : [dates.datePublished, dates.dateModified];
+    assert.deepEqual([...visible.matchAll(/<time datetime="([^"]+)">[^<]+<\/time>/g)].map(m => m[1]), expectedDates, `${pathname}: visible dates match schema`);
+  }
+}
+console.log('Bilingual landing page dates match their structured metadata.');
