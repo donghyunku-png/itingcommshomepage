@@ -39,8 +39,34 @@ function render(posts, locale) {
   const title = en ? 'Official social channels' : '아이팅 공식 소셜 채널';
   const desc = en ? 'Explore selected videos, short-form posts and updates from ITING Communications, with links to the original posts.' : '아이팅커뮤니케이션즈의 공식 영상·숏폼과 소식을 모았습니다. 하나의 콘텐츠가 여러 채널에 올라간 경우 같은 카드에서 원본을 볼 수 있습니다.';
   const current = base + absolute;
+  const url = site + current;
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: title,
+    description: desc,
+    inLanguage: en ? 'en' : 'ko-KR',
+    isPartOf: { '@id': `${site}/#website` },
+    publisher: { '@id': `${site}/#organization` },
+    ...(posts.length ? {
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: posts.length,
+        itemListElement: posts.map((post, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: post.title[locale],
+          description: post.description[locale],
+          url: Object.values(post.posts)[0],
+        })),
+      },
+    } : {}),
+  };
+  const structuredData = `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`;
   return `<!doctype html>
-<html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#02103a"><title>${title} | ITING Communications</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${site}${current}"><link rel="alternate" hreflang="ko" href="${site}/social/"><link rel="alternate" hreflang="en" href="${site}/en/social/"><link rel="alternate" hreflang="x-default" href="${site}/social/"><meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site}${current}"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/social.css"></head>
+<html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#02103a"><title>${title} | ITING Communications</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${site}${current}"><link rel="alternate" hreflang="ko" href="${site}/social/"><link rel="alternate" hreflang="en" href="${site}/en/social/"><link rel="alternate" hreflang="x-default" href="${site}/social/"><meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site}${current}"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/social.css">${structuredData}</head>
 <body class="service-page social-page"><a class="skip-link" href="#main">${en ? 'Skip to content' : '본문 바로가기'}</a>
 <header class="site-header"><div class="container header-inner"><a class="brand" href="${base}/"><img src="/assets/logo.png" alt="" width="38" height="38"><span class="brand-name">ITING Communications</span></a><nav class="service-nav" aria-label="${en ? 'Main navigation' : '주 메뉴'}"><a href="${base}/services/">${en ? 'Services' : '사업 영역'}</a><a href="${base}/blog/">${en ? 'Insights' : '인사이트'}</a><a href="${current}" aria-current="page">Social</a></nav><a class="lang-toggle" href="${en ? '/social/' : '/en/social/'}" hreflang="${en ? 'ko' : 'en'}" lang="${en ? 'ko' : 'en'}">${en ? 'KO' : 'EN'}</a></div></header>
 <main id="main"><section class="section container social-intro"><p class="kicker">ITING SOCIAL</p><h1>${title}</h1><p class="lead">${esc(desc)}</p></section>

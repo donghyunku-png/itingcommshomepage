@@ -125,5 +125,25 @@ for (const prefix of ['', '/en']) {
   assert(post.length >= 3 && !/<iframe/i.test(social), 'local Social cards without third-party video players');
   assert(post[0].includes('cASWfU7jas0') && post[0].includes('7718955514306039061'), 'verified versions appear in one card');
   assert(post.some(card => card.includes('VZtG0tHTukE')), 'former homepage video is still linked');
+  const [collection] = schemas(social);
+  const socialUrl = `${site}${prefix}/social/`;
+  assert.equal(schemas(social).length, 1, `${socialUrl}: one Social schema`);
+  assert.equal(collection['@type'], 'CollectionPage', `${socialUrl}: social page type`);
+  assert.equal(collection['@id'], `${socialUrl}#webpage`);
+  assert.equal(collection.url, socialUrl);
+  assert.equal(collection.inLanguage, prefix ? 'en' : 'ko-KR');
+  assert.equal(collection.name, text(social.match(/<h1>([^<]+)<\/h1>/)[1]));
+  assert.equal(collection.description, text(social.match(/<p class="lead">([^<]+)<\/p>/)[1]));
+  assert.equal(collection.isPartOf['@id'], `${site}/#website`);
+  assert.equal(collection.publisher['@id'], `${site}/#organization`);
+  assert.equal(collection.mainEntity['@type'], 'ItemList');
+  assert.equal(collection.mainEntity.numberOfItems, post.length);
+  const visible = post.map((card, index) => {
+    const [, name, summary] = card.match(/<h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p>/);
+    const href = decode(card.match(/<a class="social-thumb[^"]+" href="([^"]+)"/)[1]);
+    return ['ListItem', index+1, text(name), text(summary), href];
+  });
+  assert.deepEqual(collection.mainEntity.itemListElement.map(item =>
+    [item['@type'], item.position, item.name, item.description, item.url]), visible);
 }
 console.log('Social tests passed for both languages.');
