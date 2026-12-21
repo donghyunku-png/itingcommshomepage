@@ -35,6 +35,10 @@ Suppose you ask, “Can you recommend a GEO marketing agency in Incheon?” in t
 
 Record the two answers separately if they were collected under different conditions. To see a trend, repeat the same question on the same product with the same settings. If you know when the model changed, keep measurements from before and after that change separate. Track whether the answer named the company, why it recommended it, and whether it cited an official page from the company or institution. If the AI says “Agency A is in Incheon” and links to the agency’s homepage, for example, the link alone does not support that claim if there is no Incheon address on the page.
 
+**What if only the version changes within the same AI service?** A brand’s mention frequency can shift while its relative position stays similar. Suppose the same question is asked 40 times per version. If Agency A appears in 28 old-version answers and 26 new-version answers, and both versions mention A more often than B, their relative order held in this sample. These numbers are illustrative: they do not show that the two versions have equivalent mention rates or that their recommendations and citations stayed the same.
+
+If you want to compare across a version change, run both versions during the same period with the same questions, market, language, and web search settings. **Compare mentions, recommendations, and official-source citations separately.** [Schulte et al.’s study of AI search](https://arxiv.org/html/2604.07585v1) and [Malthouse et al.’s study of brand recommendations](https://arxiv.org/html/2609.16304v1) show why repeated measurements are more useful than a single answer. Conversely, [Chen et al.’s ChatGPT study](https://arxiv.org/abs/2307.09009) shows how behavior can shift between versions of the same service. These studies do not establish that Hydrogen and Helium produce similar Korean-language GEO results.
+
 ## 3. Record this line next time you measure
 
 **Time | App, Search, or API | Displayed model and actual version | Web search | Market and language | Exact question**
