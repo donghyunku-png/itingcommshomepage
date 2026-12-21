@@ -120,6 +120,19 @@ console.log('Audit regression tests passed: public brand, collection markup and 
 for (const prefix of ['', '/en']) {
   const home = await htmlFor(prefix + '/');
   const social = await htmlFor(prefix + '/social/');
+  const about = await htmlFor(prefix + '/about/');
+  const pausedCompanyProfiles = /(?:instagram\.com\/itingcomms\b|threads\.(?:com|net)\/@itingcomms\b)/i;
+  for (const [page, html] of [['homepage', home], ['Social', social], ['About', about]]) {
+    assert(!pausedCompanyProfiles.test(html), `${prefix || 'KO'} ${page}: paused channels are not promoted`);
+  }
+  const officialChannels = [...social.matchAll(/class="channel-card" href="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(officialChannels, [
+    'https://www.youtube.com/@ItingCommunications',
+    'https://www.tiktok.com/@itingcomms',
+    'https://x.com/Itingcomms',
+    'https://www.facebook.com/profile.php?id=61589024904957',
+    'https://www.linkedin.com/company/144297049/',
+  ]);
   const post = social.match(/<article class="social-card">[\s\S]*?<\/article>/g) ?? [];
   assert(home.includes(`href="${prefix}/social/"`) && !/id="media"|youtube-nocookie\.com\/embed\/VZtG0tHTukE/.test(home), 'home links to Social instead of embedding the old channel section');
   assert(post.length >= 3 && !/<iframe/i.test(social), 'local Social cards without third-party video players');
@@ -157,6 +170,7 @@ for (const prefix of ['', '/en']) {
   assert.deepEqual(collection.mainEntity.itemListElement.map(item =>
     [item['@type'], item.position, item.name, item.description, item.url]), visible);
 }
+assert(!/^(?:- Instagram:|- Threads:)/m.test(await htmlFor('/llms.txt')), 'public reference omits paused channels');
 console.log('Social tests passed for both languages.');
 
 const pageDates = JSON.parse(await readFile(path.join(root, 'content/page-dates.json'), 'utf8'));

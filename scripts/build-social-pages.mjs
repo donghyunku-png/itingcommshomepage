@@ -6,8 +6,6 @@ const site = 'https://www.itingcomms.com';
 const channels = {
   YouTube: ['https://www.youtube.com/@ItingCommunications', '영상과 채널 소식', 'Videos and channel updates'],
   TikTok: ['https://www.tiktok.com/@itingcomms', '숏폼 콘텐츠', 'Short-form videos'],
-  Instagram: ['https://www.instagram.com/itingcomms/', '비주얼·숏폼 콘텐츠', 'Visual and short-form content'],
-  Threads: ['https://www.threads.com/@itingcomms', '업무 노트와 대화', 'Working notes and conversations'],
   X: ['https://x.com/Itingcomms', '짧은 업데이트와 링크', 'Brief updates and links'],
   Facebook: ['https://www.facebook.com/profile.php?id=61589024904957', '회사 소식', 'Company updates'],
   LinkedIn: ['https://www.linkedin.com/company/144297049/', '회사 인사이트와 소식', 'Company insights and updates'],
@@ -20,10 +18,8 @@ const verifiedAccountlessPosts = {
 const allowedPosts = {
   YouTube: /^https:\/\/www\.youtube\.com\/shorts\/[\w-]{11}$/,
   TikTok: /^https:\/\/www\.tiktok\.com\/@itingcomms\/video\/\d+$/,
-  Threads: /^https:\/\/www\.threads\.com\/@itingcomms\/post\/[\w-]+$/,
   X: /^https:\/\/x\.com\/Itingcomms\/status\/\d+$/,
   Facebook: /^https:\/\/www\.facebook\.com\/reel\/\d+\/$/,
-  Instagram: /^https:\/\/www\.instagram\.com\/(?:p|reel)\/[\w-]+\/$/,
 };
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const external = 'target="_blank" rel="noopener noreferrer"';
