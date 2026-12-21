@@ -123,8 +123,19 @@ for (const prefix of ['', '/en']) {
   const post = social.match(/<article class="social-card">[\s\S]*?<\/article>/g) ?? [];
   assert(home.includes(`href="${prefix}/social/"`) && !/id="media"|youtube-nocookie\.com\/embed\/VZtG0tHTukE/.test(home), 'home links to Social instead of embedding the old channel section');
   assert(post.length >= 3 && !/<iframe/i.test(social), 'local Social cards without third-party video players');
-  assert(post[0].includes('cASWfU7jas0') && post[0].includes('7718955514306039061'), 'verified versions appear in one card');
-  assert(post.some(card => card.includes('VZtG0tHTukE')), 'former homepage video is still linked');
+  assert.equal(post.length, 3, 'three current Social features');
+  const featureIds = [
+    ['7540597060283084800', 'UgkxGwOBHzGSe5BV6-jqek9zodFUJkOiUXQL', '2134833124542722458'],
+    ['tsUtTq9MSOQ', '7721156788246072597', '1172504298523971', '2134426315747160296'],
+    ['7720124155970047253'],
+  ];
+  for (const [index, ids] of featureIds.entries()) {
+    for (const id of ids) {
+      assert(post[index].includes(id), 'verified versions appear in one card');
+      assert(post.every((card, i) => i === index || !card.includes(id)), 'cross-channel content is not duplicated');
+    }
+  }
+  assert(post[0].includes('/assets/blog/geo-ai-search-measurement-conditions/hero.jpg'), 'GEO feature uses the published article cover');
   const [collection] = schemas(social);
   const socialUrl = `${site}${prefix}/social/`;
   assert.equal(schemas(social).length, 1, `${socialUrl}: one Social schema`);

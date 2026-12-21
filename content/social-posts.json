@@ -1,61 +1,54 @@
 [
   {
-    "id": "everyones-ai",
-    "label": "AI",
+    "id": "geo-gemini-measurement",
+    "label": "GEO",
     "title": {
-      "ko": "모두의 AI, 같은 이름인데 뭐가 다를까?",
-      "en": "Everyone’s AI: same name, different services?"
+      "ko": "Gemini 답변이 달라졌다면, 무엇부터 확인할까?",
+      "en": "When Gemini’s answers change, what should you check first?"
     },
     "description": {
-      "ko": "전화·카카오톡·TV에서 만나는 세 가지 AI의 차이를 살펴봅니다.",
-      "en": "Three AI services, through phone calls, KakaoTalk, and television."
+      "ko": "앱과 API 기록을 나란히 보면, 브랜드 노출이 달라진 건지 측정 조건이 달라진 건지 구분하는 데 도움이 됩니다.",
+      "en": "Compare app and API records side by side to help tell a change in brand visibility from a change in how it was measured."
     },
-    "image": "/assets/blog/geo-korea-ai-assistants-where-actions-stop/hero.jpg",
+    "image": "/assets/blog/geo-ai-search-measurement-conditions/hero.jpg",
+    "imageSize": [1200, 630],
     "posts": {
-      "YouTube": "https://www.youtube.com/shorts/cASWfU7jas0",
-      "TikTok": "https://www.tiktok.com/@itingcomms/video/7718955514306039061",
-      "Threads": "https://www.threads.com/@itingcomms/post/Dg6MGNhgStd",
-      "X": "https://x.com/Itingcomms/status/2132275351455957263",
-      "Facebook": "https://www.facebook.com/reel/2260541248210061/"
-    },
-    "imageSize": [
-      1536,
-      864
-    ]
-  },
-  {
-    "id": "seoul-day-pass",
-    "label": "LIFE",
-    "title": {
-      "ko": "서울 지하철, 몇 번 타야 1일권이 이득일까?",
-      "en": "When is a Seoul subway day pass worth it?"
-    },
-    "description": {
-      "ko": "기본요금이 따로 찍히는 승차 횟수로 1일권과 일반 교통카드를 비교합니다.",
-      "en": "Compare a day pass with paying the base fare for each separately charged trip."
-    },
-    "posts": {
-      "TikTok": "https://www.tiktok.com/@itingcomms/video/7718955435155279125"
+      "LinkedIn": "https://www.linkedin.com/feed/update/urn:li:share:7540597060283084800/",
+      "YouTube": "https://www.youtube.com/post/UgkxGwOBHzGSe5BV6-jqek9zodFUJkOiUXQL",
+      "X": "https://x.com/Itingcomms/status/2134833124542722458"
     }
   },
   {
-    "id": "stop-the-scroll",
-    "label": "MARKETING",
+    "id": "quick-share-galaxy-iphone",
+    "label": "TECH",
     "title": {
-      "ko": "스크롤을 멈추게 하는 광고, 어떻게 만들까?",
-      "en": "Boring Ads Get Ignored: How to Stop the Scroll"
+      "ko": "갤럭시에서 아이폰으로, 카톡 없이 사진 보내기",
+      "en": "Send photos from Galaxy to iPhone without KakaoTalk"
     },
     "description": {
-      "ko": "기존 홈페이지에서 소개한 광고 크리에이티브 쇼츠를 여기서 다시 볼 수 있습니다.",
-      "en": "Watch the advertising creative Short previously featured on our homepage."
+      "ko": "퀵 셰어에서 호환 기기로 바로 보내는 방법과 QR 코드로 내려받는 방법의 차이를 보여줍니다.",
+      "en": "A Korean-language Short showing the difference between direct transfer to a compatible device and downloading via a QR code."
     },
     "posts": {
-      "YouTube": "https://www.youtube.com/shorts/VZtG0tHTukE"
+      "YouTube": "https://www.youtube.com/shorts/tsUtTq9MSOQ",
+      "TikTok": "https://www.tiktok.com/@itingcomms/video/7721156788246072597",
+      "Facebook": "https://www.facebook.com/reel/1172504298523971/",
+      "X": "https://x.com/Itingcomms/status/2134426315747160296"
+    }
+  },
+  {
+    "id": "youtube-views-unique-viewers",
+    "label": "MARKETING",
+    "title": {
+      "ko": "유튜브 조회수 1만, 정말 1만 명이 봤을까?",
+      "en": "Do 10,000 YouTube views mean 10,000 people watched?"
     },
-    "image": "/assets/social/creative.jpg",
-    "imageSize": [
-      480,
-      360
-    ]
+    "description": {
+      "ko": "한 사람이 두 번 재생하는 예로 공개 조회수, 유효 조회수, 순 시청자의 차이를 풀어봅니다.",
+      "en": "A Korean-language Short explaining public views, engaged views and unique viewers using one person playing a video twice."
+    },
+    "posts": {
+      "TikTok": "https://www.tiktok.com/@itingcomms/video/7720124155970047253"
+    }
   }
 ]

@@ -11,7 +11,7 @@
 .social-thumb:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 .social-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .social-thumb svg{width:54px;height:54px}
-.social-thumb--stop-the-scroll{background:linear-gradient(145deg,#17274f,#394f9d)}
+.social-thumb--youtube-views-unique-viewers{background:linear-gradient(145deg,#17274f,#394f9d)}
 .social-card-body{padding:19px;display:flex;flex-direction:column;flex:1}
 .social-card-body h3{margin:5px 0 8px;font-size:1.24rem;line-height:1.35;letter-spacing:-.02em}
 .social-card-body p:not(.kicker){margin:0 0 14px;color:#43516d;font-size:.94rem;line-height:1.55}

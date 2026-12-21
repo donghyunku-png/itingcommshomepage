@@ -12,6 +12,11 @@ const channels = {
   Facebook: ['https://www.facebook.com/profile.php?id=61589024904957', '회사 소식', 'Company updates'],
   LinkedIn: ['https://www.linkedin.com/company/144297049/', '회사 인사이트와 소식', 'Company insights and updates'],
 };
+// Profile-less permalink forms are accepted only for verified company posts.
+const verifiedAccountlessPosts = {
+  LinkedIn: new Set(['https://www.linkedin.com/feed/update/urn:li:share:7540597060283084800/']),
+  YouTube: new Set(['https://www.youtube.com/post/UgkxGwOBHzGSe5BV6-jqek9zodFUJkOiUXQL']),
+};
 const allowedPosts = {
   YouTube: /^https:\/\/www\.youtube\.com\/shorts\/[\w-]{11}$/,
   TikTok: /^https:\/\/www\.tiktok\.com\/@itingcomms\/video\/\d+$/,
@@ -23,8 +28,8 @@ const allowedPosts = {
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const external = 'target="_blank" rel="noopener noreferrer"';
 const icons = {
-  'seoul-day-pass': '<path d="M8 6h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Z"/><path d="M4 12h28M10 20h6m4 11 3-5m-13 5-3-5"/>',
-  'stop-the-scroll': '<rect x="8" y="3" width="20" height="30" rx="4"/><path d="m16 12 7 5-7 5zM16 28h4"/>',
+  'quick-share-galaxy-iphone': '<rect x="3" y="5" width="11" height="26" rx="2"/><rect x="22" y="5" width="11" height="26" rx="2"/><path d="M11 15h13m-4-4 4 4-4 4M8 27h1m18 0h1"/>',
+  'youtube-views-unique-viewers': '<path d="M2 17s6-7 16-7 16 7 16 7-6 7-16 7S2 17 2 17z"/><circle cx="18" cy="17" r="3.5"/><path d="M9 30h18"/>',
 };
 const absolute = '/social/';
 const shareImagePath = '/assets/logo.png';
@@ -93,7 +98,9 @@ export async function buildSocialPages(root, outputRoot) {
       await access(path.join(root, post.image.slice(1)));
     }
     for (const [platform, url] of Object.entries(post.posts)) {
-      if (!Object.hasOwn(allowedPosts, platform) || !allowedPosts[platform].test(url) || urls.has(url)) throw new Error('Unrecognized or duplicate Social permalink');
+      const valid = (Object.hasOwn(allowedPosts, platform) && allowedPosts[platform].test(url))
+        || (Object.hasOwn(verifiedAccountlessPosts, platform) && verifiedAccountlessPosts[platform].has(url));
+      if (!valid || urls.has(url)) throw new Error('Unrecognized or duplicate Social permalink');
       urls.add(url);
     }
   }
