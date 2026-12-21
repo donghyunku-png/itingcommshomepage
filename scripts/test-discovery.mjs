@@ -164,3 +164,27 @@ for (const prefix of ['', '/en']) {
   }
 }
 console.log('Bilingual landing page dates match their structured metadata.');
+
+for (const prefix of ['', '/en']) {
+  const canonicalPath = `${prefix}/services/geo-marketing/`;
+  const canonicalURL = site + canonicalPath;
+  for (const slug of ['geo-wikidocs-practical-guide', 'ai-visibility-repeat-measurement']) {
+    const article = await htmlFor(`${prefix}/blog/${slug}/`);
+    assert(article.includes(`href="${canonicalPath}"`), 'GEO service CTA links directly to the locale-specific destination');
+    assert(!/href="(?:https:\/\/www\.itingcomms\.com)?\/(?:en\/)?(?:services\/)?geo\//.test(article), 'old GEO service CTA removed');
+  }
+  for (const old of ['/geo/', '/services/geo/']) {
+    assert(!urls.includes(site + prefix + old), 'redirects are excluded from the sitemap');
+    const page = await htmlFor(prefix + old);
+    assert(page.includes(`http-equiv="refresh" content="0; url=${canonicalURL}"`), 'static redirect points to the localized canonical');
+    assert(page.includes(`href="${canonicalURL}"`), 'redirect includes a direct fallback link');
+  }
+  const social = await htmlFor(prefix + '/social/');
+  assert(social.includes('href="https://www.linkedin.com/company/144297049/"'), 'official LinkedIn link');
+  assert(social.includes(`property="og:image" content="${site}/assets/logo.png"`), 'Social preview image');
+  const service = await htmlFor(canonicalPath);
+  const visible = service.match(/class="service-updated">[^<]*<time datetime="([^"]+)"/)?.[1];
+  assert(visible, 'GEO page has a visible review date');
+  assert.equal(schemas(service).find(node => node['@type'] === 'WebPage')?.dateModified, visible, 'GEO visible and structured dates agree');
+}
+console.log('GEO link, fallback redirect, Social sharing and review date regressions passed.');

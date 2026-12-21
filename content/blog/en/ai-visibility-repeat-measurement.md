@@ -52,4 +52,4 @@ Repetition helps interpretation, but **does not automatically establish that an 
 
 AI mentions and citations are not visits or inquiries. Review a clearly defined visibility report alongside actual website and inquiry data without claiming an unverified causal connection. See our guide to [estimated versus observed AI search clicks](https://www.itingcomms.com/en/blog/ai-search-clicks-measurement/).
 
-ITING Communications discusses GEO observation and content improvement together. Scope and pricing are available on inquiry; AI mentions, citations, rankings and revenue are not guaranteed. [GEO services](https://www.itingcomms.com/en/services/geo/)
+ITING Communications discusses GEO observation and content improvement together. Scope and pricing are available on inquiry; AI mentions, citations, rankings and revenue are not guaranteed. [GEO services](/en/services/geo-marketing/)

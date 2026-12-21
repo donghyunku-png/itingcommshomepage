@@ -1,11 +1,29 @@
 import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import assert from 'node:assert/strict';
 import { renderInline } from './markdown-inline.mjs';
 
 const rootArg = process.argv.indexOf('--root');
 const root = rootArg >= 0 ? path.resolve(process.argv[rootArg + 1] || '') : process.cwd();
 if (rootArg >= 0 && !process.argv[rootArg + 1]) throw new Error('--root requires a directory');
 const errors = [];
+
+function internalPath(href) {
+  if (!/^(?:\/|https?:\/\/)/i.test(href)) return null;
+  try {
+    const url = new URL(href, 'https://www.itingcomms.com');
+    if (!['www.itingcomms.com', 'itingcomms.com'].includes(url.hostname)) return null;
+    return url.pathname;
+  } catch {
+    return null;
+  }
+}
+
+assert.equal(internalPath('https://www.itingcomms.com/services/geo/?x=1#scope'), '/services/geo/');
+assert.equal(internalPath('https://www.itingcomms.com/en/geo/'), '/en/geo/');
+assert.equal(internalPath('https://www.itingcomms.com/en/services/geo-marketing/#scope'), '/en/services/geo-marketing/');
+assert.equal(internalPath('/services/geo-marketing/'), '/services/geo-marketing/');
+assert.equal(internalPath('https://example.com/services/geo/'), null);
 
 const inlineCases = [
   ['Korean contact link', '[아이팅커뮤니케이션즈와 이야기해 주세요](/#contact)', '<a href="/#contact">아이팅커뮤니케이션즈와 이야기해 주세요</a>'],
@@ -54,9 +72,9 @@ for (const file of publicFiles) {
     for (const match of source.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
       try { JSON.parse(match[1]); } catch (error) { errors.push(`${path.relative(root, file)}: invalid JSON-LD (${error.message})`); }
     }
-    for (const match of source.matchAll(/(?:href|src)="(\/[^"?#]*)/g)) {
-      const target = match[1];
-      if (target === '/') continue;
+    for (const match of source.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+      const target = internalPath(match[1]);
+      if (!target || target === '/') continue;
       let candidate = path.join(root, target);
       if (target.endsWith('/')) candidate = path.join(candidate, 'index.html');
       try { await access(candidate); } catch { errors.push(`${path.relative(root, file)}: missing internal target ${target}`); }

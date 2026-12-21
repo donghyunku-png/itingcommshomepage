@@ -10,6 +10,7 @@ const channels = {
   Threads: ['https://www.threads.com/@itingcomms', '업무 노트와 대화', 'Working notes and conversations'],
   X: ['https://x.com/Itingcomms', '짧은 업데이트와 링크', 'Brief updates and links'],
   Facebook: ['https://www.facebook.com/profile.php?id=61589024904957', '회사 소식', 'Company updates'],
+  LinkedIn: ['https://www.linkedin.com/company/144297049/', '회사 인사이트와 소식', 'Company insights and updates'],
 };
 const allowedPosts = {
   YouTube: /^https:\/\/www\.youtube\.com\/shorts\/[\w-]{11}$/,
@@ -26,6 +27,7 @@ const icons = {
   'stop-the-scroll': '<rect x="8" y="3" width="20" height="30" rx="4"/><path d="m16 12 7 5-7 5zM16 28h4"/>',
 };
 const absolute = '/social/';
+const shareImagePath = '/assets/logo.png';
 function card(post, locale) {
   const en = locale === 'en';
   const topLink = Object.values(post.posts)[0];
@@ -68,7 +70,7 @@ function render(posts, locale, dates) {
   };
   const structuredData = `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`;
   return `<!doctype html>
-<html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#02103a"><title>${title} | ITING Communications</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${site}${current}"><link rel="alternate" hreflang="ko" href="${site}/social/"><link rel="alternate" hreflang="en" href="${site}/en/social/"><link rel="alternate" hreflang="x-default" href="${site}/social/"><meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site}${current}"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/social.css">${structuredData}</head>
+<html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#02103a"><title>${title} | ITING Communications</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${site}${current}"><link rel="alternate" hreflang="ko" href="${site}/social/"><link rel="alternate" hreflang="en" href="${site}/en/social/"><link rel="alternate" hreflang="x-default" href="${site}/social/"><meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site}${current}"><meta property="og:image" content="${site}${shareImagePath}"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="ITING Communications"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="${site}${shareImagePath}"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/social.css">${structuredData}</head>
 <body class="service-page social-page"><a class="skip-link" href="#main">${en ? 'Skip to content' : '본문 바로가기'}</a>
 <header class="site-header"><div class="container header-inner"><a class="brand" href="${base}/"><img src="/assets/logo.png" alt="" width="38" height="38"><span class="brand-name">ITING Communications</span></a><nav class="service-nav" aria-label="${en ? 'Main navigation' : '주 메뉴'}"><a href="${base}/services/">${en ? 'Services' : '사업 영역'}</a><a href="${base}/blog/">${en ? 'Insights' : '인사이트'}</a><a href="${current}" aria-current="page">Social</a></nav><a class="lang-toggle" href="${en ? '/social/' : '/en/social/'}" hreflang="${en ? 'ko' : 'en'}" lang="${en ? 'ko' : 'en'}">${en ? 'KO' : 'EN'}</a></div></header>
 <main id="main"><section class="section container social-intro"><p class="kicker">ITING SOCIAL</p><h1>${title}</h1><p class="lead">${esc(desc)}</p>${renderPageDates(dates, locale)}</section>
@@ -78,6 +80,7 @@ function render(posts, locale, dates) {
 }
 export async function buildSocialPages(root, outputRoot) {
   const dates = await loadPageDates(root, 'social');
+  await access(path.join(root, shareImagePath.slice(1)));
   const posts = JSON.parse(await readFile(path.join(root, 'content/social-posts.json'), 'utf8'));
   const ids = new Set(), urls = new Set();
   for (const post of posts) {

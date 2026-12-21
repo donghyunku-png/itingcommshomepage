@@ -51,4 +51,4 @@ This is a company introduction, and ITING Communications has a commercial intere
 
 [Read the Korean-language GEO guide on WikiDocs](https://wikidocs.net/book/22144)
 
-For company and service information, visit [About ITING Communications](https://www.itingcomms.com/en/about/) and [GEO services](https://www.itingcomms.com/en/geo/).
+For company and service information, visit [About ITING Communications](https://www.itingcomms.com/en/about/) and [GEO services](/en/services/geo-marketing/).

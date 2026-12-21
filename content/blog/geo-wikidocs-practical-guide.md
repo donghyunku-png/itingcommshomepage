@@ -51,4 +51,4 @@ AI가 우리 회사를 언급했는지, 공식 페이지를 출처로 인용했�
 
 [위키독스에서 GEO 실무서 읽기](https://wikidocs.net/book/22144)
 
-관련 서비스는 [아이팅커뮤니케이션즈 회사 소개](https://www.itingcomms.com/about/)와 [GEO 서비스](https://www.itingcomms.com/geo/)에서 확인할 수 있습니다.
+관련 서비스는 [아이팅커뮤니케이션즈 회사 소개](https://www.itingcomms.com/about/)와 [GEO 서비스](/services/geo-marketing/)에서 확인할 수 있습니다.
