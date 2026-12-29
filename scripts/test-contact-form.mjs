@@ -42,6 +42,12 @@ for (const [file, policy] of [['index.html', '/privacy.html'], ['en/index.html',
   const html = await readFile(new URL(`../${file}`, import.meta.url), 'utf8');
   assert.match(html, /id="cf-consent"[^>]*name="consent"[^>]*required[^>]*aria-describedby="cf-consent-details cf-consent-provider"/);
   assert.match(html, /for="cf-consent"/);
+  assert.match(html, /id="cf-topic"[^>]*required[^>]*aria-describedby="cf-topic-hint"/);
+  assert.match(html, /id="cf-topic-hint" hidden/);
+  assert.match(html, /<div class="cf-details" id="cf-details">/, 'no-JS fallback must show the full form');
+  assert.ok(html.indexOf('id="cf-details"') < html.indexOf('id="cf-msg"'));
+  assert.ok(html.indexOf('id="cf-details"') < html.indexOf('id="cf-consent"'));
+  assert.ok(html.indexOf('id="cf-status"') > html.indexOf('type="submit"'));
   assert.match(html, /id="cf-consent-details"/);
   assert.match(html, /id="cf-consent-provider"/);
   assert.ok(html.includes(`href="${policy}" data-en="View Privacy Policy"`));
@@ -113,3 +119,82 @@ assert.deepEqual(uncertainTimeout, { outcome: 'uncertain-timeout' });
 assert.deepEqual(await sendToFormspree({ endpoint: '', data }), { outcome: 'not-configured' });
 
 console.log('Contact form unit tests passed.');
+
+// Exercise the actual progressive-enhancement handler without hitting Formspree.
+{
+  const topic = new EventTarget();
+  topic.value = '';
+  const details = { hidden: false };
+  const hint = { hidden: true };
+  const status = { className: '', textContent: '' };
+  const button = { disabled: false, setAttribute() {} };
+  const events = new Map();
+  const form = {
+    dataset: { formspreeEndpoint: endpoint },
+    querySelector(selector) {
+      return { '#cf-topic': topic, '#cf-details': details, '#cf-topic-hint': hint, 'button[type="submit"]': button }[selector];
+    },
+    querySelectorAll() { return []; },
+    addEventListener(type, callback) { events.set(type, callback); },
+    reset() { topic.value = ''; },
+    elements: { namedItem() { return { setAttribute() {}, focus() {} }; } },
+  };
+  const originalFormData = globalThis.FormData;
+  const originalFetch = globalThis.fetch;
+  let approved = false;
+  let submits = 0;
+  globalThis.document = {
+    documentElement: { lang: 'ko' },
+    getElementById(id) { return { contactForm: form, 'cf-status': status }[id]; },
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
+  };
+  globalThis.window = new EventTarget();
+  globalThis.FormData = class extends originalFormData {
+    constructor() {
+      super();
+      this.set('name', 'Synthetic');
+      this.set('email', 'synthetic@example.com');
+      this.set('topic', topic.value);
+      this.set('message', 'Synthetic test');
+      if (approved) this.set('consent', 'on');
+    }
+  };
+  globalThis.fetch = async (_endpoint, options) => {
+    submits++;
+    assert.equal(options.body.get('consent'), 'agreed');
+    return { status: 200, json: async () => ({ ok: true }) };
+  };
+  try {
+    await import('../js/main.js');
+    assert.equal(details.hidden, true);
+    assert.equal(hint.hidden, false);
+    topic.value = 'GEO Inside';
+    topic.dispatchEvent(new Event('change'));
+    assert.equal(details.hidden, false);
+    assert.equal(hint.hidden, true);
+    topic.value = '';
+    topic.dispatchEvent(new Event('input'));
+    assert.equal(details.hidden, true);
+    topic.value = 'Digital advertising';
+    topic.dispatchEvent(new Event('change'));
+    await events.get('submit')({ preventDefault() {} });
+    assert.equal(submits, 0, 'no consent must prevent sending');
+    assert.equal(details.hidden, false);
+    approved = true;
+    await events.get('submit')({ preventDefault() {} });
+    assert.equal(submits, 1);
+    assert.equal(details.hidden, true);
+    assert.equal(hint.hidden, true);
+    assert.equal(status.className, 'cf-status ok');
+    assert.equal(button.disabled, true);
+    await events.get('submit')({ preventDefault() {} });
+    assert.equal(submits, 1, 'accepted request remains locked against duplicates');
+  } finally {
+    delete globalThis.document;
+    delete globalThis.window;
+    globalThis.FormData = originalFormData;
+    globalThis.fetch = originalFetch;
+  }
+  console.log('Contact progressive enhancement and mocked submission passed.');
+}

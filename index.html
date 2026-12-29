@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/styles.css?v=20261229-contact">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -313,10 +313,14 @@
   <div class="container contact-grid">
     <div><p class="kicker" data-en="Contact">문의</p><h2 id="contact-h2" data-en="What should people—and AI—understand about your brand?">사람과 AI가 브랜드의 무엇을 이해해야 하는지 알려주세요.</h2><p data-en="Submit the form to send your inquiry request to ITING Communications through Formspree. Formspree acceptance does not guarantee inbox delivery. For urgent inquiries, email us directly.">폼을 제출하면 Formspree를 통해 아이팅커뮤니케이션즈로 문의 요청이 전달됩니다. Formspree 접수는 메일함 도착을 보장하지 않습니다. 긴급한 문의는 이메일을 이용해 주세요.</p><ul class="contact-info"><li><strong data-en="Email">이메일</strong><a href="mailto:sales@itingcomms.com">sales@itingcomms.com</a></li><li><strong data-en="Songdo head office">인천 송도 본사</strong><span data-en="509-J256, 5F, Dream City, 81 Convensia-daero, Songdo-dong, Yeonsu-gu, Incheon, Republic of Korea">인천광역시 연수구 컨벤시아대로 81, 5층 509-제이256호 (송도동, 드림시티)</span></li><li><strong data-en="Seoul office">서울사무소</strong><span data-en="2009, 2F, Amoje Nonhyeon Building, 317 Bongeunsa-ro, Nonhyeon-dong, Gangnam-gu, Seoul, Republic of Korea">서울특별시 강남구 봉은사로 317, 2층 2009호 (논현동, 아모제논현빌딩)</span></li></ul></div>
     <form class="contact-form" id="contactForm" action="https://formspree.io/f/xzeeyvwo" method="POST" data-formspree-endpoint="https://formspree.io/f/xzeeyvwo">
+      <div class="cf-basics">
       <div class="row"><label for="cf-name" data-en="Name">이름</label><input id="cf-name" name="name" type="text" required maxlength="100" autocomplete="name"></div>
-      <div class="row"><label for="cf-company" data-en="Company">회사명</label><input id="cf-company" name="company" type="text" maxlength="120" autocomplete="organization"></div>
+      <div class="row"><label for="cf-company" data-en="Company (optional)">회사명 (선택)</label><input id="cf-company" name="company" type="text" maxlength="120" autocomplete="organization"></div>
       <div class="row"><label for="cf-email" data-en="Email">이메일</label><input id="cf-email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
-      <div class="row"><label for="cf-topic" data-en="Topic">문의 분야</label><select id="cf-topic" name="topic" required><option value="" data-en="Select">선택해 주세요</option><option value="Digital advertising" data-en="Performance marketing">퍼포먼스 마케팅·디지털 광고</option><option value="GEO Inside" data-en="GEO Inside">GEO Inside</option><option value="China GEO" data-en="China GEO">중국 GEO</option><option value="Legal GEO" data-en="Legal GEO">법무 GEO</option><option value="Event planning and operations" data-en="Event planning and operations">행사 기획·운영</option><option value="Content, social, or events" data-en="Content, social, or events">콘텐츠·소셜·행사</option></select></div>
+      <div class="row"><label for="cf-topic" data-en="Topic">문의 분야</label><select id="cf-topic" name="topic" required aria-describedby="cf-topic-hint"><option value="" data-en="Select">선택해 주세요</option><option value="Digital advertising" data-en="Performance marketing">퍼포먼스 마케팅·디지털 광고</option><option value="GEO Inside" data-en="GEO Inside">GEO Inside</option><option value="China GEO" data-en="China GEO">중국 GEO</option><option value="Legal GEO" data-en="Legal GEO">법무 GEO</option><option value="Event planning and operations" data-en="Event planning and operations">행사 기획·운영</option><option value="Content, social, or events" data-en="Content, social, or events">콘텐츠·소셜·행사</option></select></div>
+      </div>
+      <p class="cf-topic-hint" id="cf-topic-hint" hidden data-en="Choose a topic to open the message and consent fields.">문의 분야를 선택하면 상세 문의와 개인정보 동의 항목이 열립니다.</p>
+      <div class="cf-details" id="cf-details">
       <div class="row"><label for="cf-msg" data-en="Message">문의 내용</label><textarea id="cf-msg" name="message" rows="5" required maxlength="5000"></textarea></div>
       <div class="cf-honey" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="cf-consent">
@@ -324,8 +328,10 @@
         <p id="cf-consent-details" class="cf-consent-details"><span data-en="Information collected: name, email, inquiry topic, message, and consent status (optional: company). Purpose: inquiry responses and consultation guidance. Retention: 1 year after consultation ends. You may refuse consent, but this will limit our ability to provide consultation.">수집 항목: 이름·이메일·문의 분야·문의 내용·동의 여부 (선택: 회사명) · 이용 목적: 문의 회신 및 진단 상담 안내 · 보유 기간: 상담 종료 후 1년. 동의를 거부하실 수 있으나, 거부 시 상담 제공이 제한됩니다.</span> <a href="/privacy.html" data-en="View Privacy Policy">개인정보처리방침 보기</a></p>
         <p id="cf-consent-provider" class="cf-consent-provider" data-en="Inquiries are sent through Formspree, which may also process technical information for service operation and security. See the Privacy Policy for details, including Formspree retention.">문의는 Formspree를 통해 전송되며, 서비스 운영·보안에 필요한 기술정보가 함께 처리될 수 있습니다. Formspree의 보관 기간 등은 개인정보처리방침에서 확인해 주세요.</p>
       </div>
-      <button type="submit" class="btn primary block" data-en="Send inquiry">문의 보내기</button><p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn primary block" data-en="Send inquiry">문의 보내기</button>
       <p class="cf-fallback"><span data-en="Do not include sensitive personal data. If delivery fails or your inquiry is urgent, email">민감한 개인정보는 입력하지 마세요. 전송에 실패하거나 긴급한 문의는</span> <a href="mailto:sales@itingcomms.com">sales@itingcomms.com</a><span data-en=" directly.">으로 직접 보내주세요.</span></p>
+      </div>
+      <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -339,6 +345,6 @@
   </div>
   <div class="footer-bottom container"><p>© 2026 ITING Communications Inc.</p><p lang="en"><small>© 2025 NVIDIA and the NVIDIA logo are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.</small></p></div>
 </footer>
-<script type="module" src="/js/main.js?v=20261203-measurement"></script>
+<script type="module" src="/js/main.js?v=20261229-contact"></script>
 </body>
 </html>

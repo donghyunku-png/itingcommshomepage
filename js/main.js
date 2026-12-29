@@ -61,6 +61,21 @@ import {
   const copy = CONTACT_COPY[english ? 'en' : 'ko'];
   const guard = createSubmissionGuard();
 
+  // Progressive enhancement: without JS all required fields remain visible.
+  const topic = form.querySelector('#cf-topic');
+  const details = form.querySelector('#cf-details');
+  const topicHint = form.querySelector('#cf-topic-hint');
+  const syncDetails = () => {
+    if (!topic || !details || !topicHint) return;
+    const expanded = !!topic.value;
+    details.hidden = !expanded;
+    topicHint.hidden = expanded || guard.state === 'locked';
+  };
+  topic?.addEventListener('change', syncDetails);
+  topic?.addEventListener('input', syncDetails);
+  window.addEventListener('pageshow', syncDetails);
+  syncDetails();
+
   const showStatus = (kind, message) => {
     status.className = `cf-status${kind ? ` ${kind}` : ''}`;
     status.textContent = message;
@@ -97,6 +112,7 @@ import {
     if (gotcha) {
       guard.finish('accepted');
       form.reset();
+      syncDetails();
       setButton(true, copy.acceptedButton);
       showStatus('ok', copy.accepted);
       return;
@@ -114,6 +130,7 @@ import {
     if (result.outcome === 'accepted') {
       window.itingMeasure?.('generate_lead');
       form.reset();
+      syncDetails();
       setButton(true, copy.acceptedButton);
       showStatus('ok', copy.accepted);
       return;

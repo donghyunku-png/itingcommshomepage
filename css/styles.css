@@ -474,7 +474,7 @@ html[data-lang="en"] .lang-toggle .lang-en{color:var(--accent)}
 }
 
 /* ----- CONTACT ----- */
-.contact{background:#fff}
+.contact{background:#fff;padding:64px 0}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
 .contact-grid h2{text-wrap:balance}
 html[lang="en"] #contact-h2{max-width:19ch;letter-spacing:-.035em;line-height:1.13}
@@ -485,9 +485,17 @@ html[lang="en"] #contact-h2{max-width:19ch;letter-spacing:-.035em;line-height:1.
 .contact-info a{color:var(--accent);font-weight:600}
 
 .contact-form{
-  background:#fbfcff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+  background:#fbfcff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;
 }
-.contact-form .row{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.contact-form .row{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;min-width:0}
+.cf-basics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px}
+.cf-basics .row:nth-child(n+3){grid-column:1/-1}
+.cf-details[hidden],.cf-topic-hint[hidden]{display:none}
+.cf-topic-hint{margin:2px 0 0;color:var(--muted);font-size:12.5px;line-height:1.6}
+.cf-details{border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+.contact-form .cf-basics input,.contact-form .cf-basics select{width:100%;min-width:0;box-sizing:border-box}
+@media (max-width:480px){.contact{padding:48px 0}.contact-form{padding:18px}.cf-basics{column-gap:10px}}
+@media (max-width:340px){.cf-basics{grid-template-columns:1fr}}
 .contact-form label{font-size:13.5px;font-weight:700;color:var(--navy)}
 .contact-form input,.contact-form select,.contact-form textarea{
   border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;font:inherit;color:var(--ink);
@@ -506,6 +514,7 @@ html[lang="en"] #contact-h2{max-width:19ch;letter-spacing:-.035em;line-height:1.
 .cf-consent-details a{color:#245bd1;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:480px){.cf-consent{padding:16px}.cf-consent-details,.cf-consent-provider{margin-left:0}.contact-form .cf-check{font-size:14px}}
 .cf-status{margin:10px 0 0;font-size:14px;min-height:20px}
+.cf-status:empty{margin:0;min-height:0}
 .cf-status.ok{color:#0a8a3a}
 .cf-status.err{color:#c0123e}
 .contact-form button:disabled{cursor:wait;opacity:.62}

@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/styles.css?v=20261229-contact">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -313,10 +313,14 @@
   <div class="container contact-grid">
     <div><p class="kicker" data-en="Contact">Contact</p><h2 id="contact-h2" data-en="What should people—and AI—understand about your brand?">What should people—and AI—understand about your brand?</h2><p data-en="Submit the form to send your inquiry request to ITING Communications through Formspree. Formspree acceptance does not guarantee inbox delivery. For urgent inquiries, email us directly.">Submit the form to send your inquiry request to ITING Communications through Formspree. Formspree acceptance does not guarantee inbox delivery. For urgent inquiries, email us directly.</p><ul class="contact-info"><li><strong data-en="Email">Email</strong><a href="mailto:sales@itingcomms.com">sales@itingcomms.com</a></li><li><strong data-en="Songdo head office">Songdo head office</strong><span data-en="509-J256, 5F, Dream City, 81 Convensia-daero, Songdo-dong, Yeonsu-gu, Incheon, Republic of Korea">509-J256, 5F, Dream City, 81 Convensia-daero, Songdo-dong, Yeonsu-gu, Incheon, Republic of Korea</span></li><li><strong data-en="Seoul office">Seoul office</strong><span data-en="2009, 2F, Amoje Nonhyeon Building, 317 Bongeunsa-ro, Nonhyeon-dong, Gangnam-gu, Seoul, Republic of Korea">2009, 2F, Amoje Nonhyeon Building, 317 Bongeunsa-ro, Nonhyeon-dong, Gangnam-gu, Seoul, Republic of Korea</span></li></ul></div>
     <form class="contact-form" id="contactForm" action="https://formspree.io/f/xzeeyvwo" method="POST" data-formspree-endpoint="https://formspree.io/f/xzeeyvwo">
+      <div class="cf-basics">
       <div class="row"><label for="cf-name" data-en="Name">Name</label><input id="cf-name" name="name" type="text" required maxlength="100" autocomplete="name"></div>
-      <div class="row"><label for="cf-company" data-en="Company">Company</label><input id="cf-company" name="company" type="text" maxlength="120" autocomplete="organization"></div>
+      <div class="row"><label for="cf-company" data-en="Company (optional)">Company (optional)</label><input id="cf-company" name="company" type="text" maxlength="120" autocomplete="organization"></div>
       <div class="row"><label for="cf-email" data-en="Email">Email</label><input id="cf-email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
-      <div class="row"><label for="cf-topic" data-en="Topic">Topic</label><select id="cf-topic" name="topic" required><option value="" data-en="Select">Select</option><option value="Digital advertising" data-en="Performance marketing">Performance marketing</option><option value="GEO Inside" data-en="GEO Inside">GEO Inside</option><option value="China GEO" data-en="China GEO">China GEO</option><option value="Legal GEO" data-en="Legal GEO">Legal GEO</option><option value="Event planning and operations" data-en="Event planning and operations">Event planning and operations</option><option value="Content, social, or events" data-en="Content, social, or events">Content, social, or events</option></select></div>
+      <div class="row"><label for="cf-topic" data-en="Topic">Topic</label><select id="cf-topic" name="topic" required aria-describedby="cf-topic-hint"><option value="" data-en="Select">Select</option><option value="Digital advertising" data-en="Performance marketing">Performance marketing</option><option value="GEO Inside" data-en="GEO Inside">GEO Inside</option><option value="China GEO" data-en="China GEO">China GEO</option><option value="Legal GEO" data-en="Legal GEO">Legal GEO</option><option value="Event planning and operations" data-en="Event planning and operations">Event planning and operations</option><option value="Content, social, or events" data-en="Content, social, or events">Content, social, or events</option></select></div>
+      </div>
+      <p class="cf-topic-hint" id="cf-topic-hint" hidden data-en="Choose a topic to open the message and consent fields.">Choose a topic to open the message and consent fields.</p>
+      <div class="cf-details" id="cf-details">
       <div class="row"><label for="cf-msg" data-en="Message">Message</label><textarea id="cf-msg" name="message" rows="5" required maxlength="5000"></textarea></div>
       <div class="cf-honey" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="cf-consent">
@@ -324,8 +328,10 @@
         <p id="cf-consent-details" class="cf-consent-details"><span data-en="Information collected: name, email, inquiry topic, message, and consent status (optional: company). Purpose: inquiry responses and consultation guidance. Retention: 1 year after consultation ends. You may refuse consent, but this will limit our ability to provide consultation.">Information collected: name, email, inquiry topic, message, and consent status (optional: company). Purpose: inquiry responses and consultation guidance. Retention: 1 year after consultation ends. You may refuse consent, but this will limit our ability to provide consultation.</span> <a href="/en/privacy.html" data-en="View Privacy Policy">View Privacy Policy</a></p>
         <p id="cf-consent-provider" class="cf-consent-provider" data-en="Inquiries are sent through Formspree, which may also process technical information for service operation and security. See the Privacy Policy for details, including Formspree retention.">Inquiries are sent through Formspree, which may also process technical information for service operation and security. See the Privacy Policy for details, including Formspree retention.</p>
       </div>
-      <button type="submit" class="btn primary block" data-en="Send inquiry">Send inquiry</button><p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn primary block" data-en="Send inquiry">Send inquiry</button>
       <p class="cf-fallback"><span data-en="Do not include sensitive personal data. If delivery fails or your inquiry is urgent, email">Do not include sensitive personal data. If delivery fails or your inquiry is urgent, email</span> <a href="mailto:sales@itingcomms.com">sales@itingcomms.com</a><span data-en=" directly."> directly.</span></p>
+      </div>
+      <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -339,6 +345,6 @@
   </div>
   <div class="footer-bottom container"><p>© 2026 ITING Communications Inc.</p><p lang="en"><small>© 2025 NVIDIA and the NVIDIA logo are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.</small></p></div>
 </footer>
-<script type="module" src="/js/main.js?v=20261203-measurement"></script>
+<script type="module" src="/js/main.js?v=20261229-contact"></script>
 </body>
 </html>
