@@ -213,3 +213,30 @@ for (const prefix of ['', '/en']) {
   assert.equal(schemas(service).find(node => node['@type'] === 'WebPage')?.dateModified, visible, 'GEO visible and structured dates agree');
 }
 console.log('GEO link, fallback redirect, Social sharing and review date regressions passed.');
+
+// GEO service evidence is directly visible, linked to published bilingual cases, and date matched.
+for (const prefix of ['', '/en']) {
+  const page = await htmlFor(prefix + '/services/geo-marketing/');
+  const evidence = page.match(/<section [^>]*id="evidence">([\s\S]*?)<\/section>/)?.[1];
+  assert(evidence, prefix + ': visible GEO evidence section');
+  for (const slug of ['china-geo-repeat-visibility-case', 'geo-weekly-observation-incheon-05']) {
+    const route = prefix + '/blog/' + slug + '/';
+    assert(evidence.includes('href="' + route + '"'), prefix + ': case evidence link');
+    assert(urls.includes(site + route), prefix + ': case page present in sitemap');
+  }
+  const feed = await readFile(path.join(root, prefix, 'feed.xml'), 'utf8');
+  const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)];
+  const articleRoutes = urls.filter(url => url.startsWith(site + prefix + '/blog/') && !url.includes('/category/') && url !== site + prefix + '/blog/');
+  assert.equal(items.length, articleRoutes.length, prefix + ': RSS includes all and only published articles');
+  for (const [,item] of items) {
+    const description = item.match(/<description>([\s\S]*?)<\/description>/)?.[1] ?? '';
+    assert(description.includes('&lt;p&gt;') && description.length > 250, prefix + ': full content in RSS');
+    assert(articleRoutes.includes(item.match(/<link>([^<]+)<\/link>/)?.[1]), prefix + ': canonical published RSS URL');
+  }
+  assert(Buffer.byteLength(feed) < 10_000_000, prefix + ': RSS size under Naver limit');
+}
+const ico = await readFile(path.join(root, 'favicon.ico'));
+assert.equal(ico.readUInt16LE(0), 0, 'ICO reserved bytes');
+assert.equal(ico.readUInt16LE(2), 1, 'ICO type');
+assert(ico.readUInt16LE(4) >= 3, 'ICO multiple standard sizes');
+console.log('GEO case evidence, full published RSS, and ICO compatibility tests passed.');

@@ -432,7 +432,7 @@ async function copyReviewBase() {
   await rm(outputRoot, { recursive: true, force: true });
   await mkdir(outputRoot, { recursive: true });
   for (const directory of ['assets', 'css', 'js']) await cp(path.join(root, directory), path.join(outputRoot, directory), { recursive: true });
-  for (const file of ['favicon.png', 'index.html', 'privacy.html', 'terms.html', 'robots.txt', 'llms.txt']) await cp(path.join(root, file), path.join(outputRoot, file));
+  for (const file of ['favicon.png', 'favicon.ico', 'index.html', 'privacy.html', 'terms.html', 'robots.txt', 'llms.txt']) await cp(path.join(root, file), path.join(outputRoot, file));
   const reviewIndexPath = path.join(outputRoot, 'index.html');
   const reviewIndex = await readFile(reviewIndexPath, 'utf8');
   await writeFile(reviewIndexPath, reviewIndex
@@ -588,9 +588,21 @@ async function buildDiscovery(published, englishPublished, servicePaths) {
   for (const { meta } of englishPublished) urls.push(`  <url><loc>${siteUrl}/en/blog/${meta.slug}/</loc><lastmod>${meta.updated || meta.published}</lastmod></url>`);
   await writeFile(path.join(outputRoot, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 
-  const items = published.map(({ meta }) => `<item><title>${escapeHtml(meta.title)}</title><link>${siteUrl}/blog/${meta.slug}/</link><guid isPermaLink="true">${siteUrl}/blog/${meta.slug}/</guid><pubDate>${new Date(`${meta.published}T00:00:00+09:00`).toUTCString()}</pubDate><description>${escapeHtml(meta.description)}</description><category>${escapeHtml(meta.category)}</category></item>`).join('\n');
+  // Naver recommends the full published article in RSS items. Drafts never enter these arrays.
+  const feedItems = (articles, locale) => articles.map(({ meta, body }) => {
+    const english = locale === 'en';
+    const canonical = `${siteUrl}${english ? '/en' : ''}/blog/${meta.slug}/`;
+    const article = renderMarkdown(body, { tables: meta.tables === 'true', citations: meta.link_citations === 'true' ? meta.sources.map((entry) => entry.split(/\s\|\s/, 2)) : [], citationPrefix: english ? 'Source' : '출처' });
+    const sources = meta.sources.map(entry => {
+      const [label, url] = entry.split(/\s\|\s/, 2);
+      return `<li><a href="${escapeHtml(url)}">${escapeHtml(label)}</a></li>`;
+    }).join('');
+    const full = (`<p>${escapeHtml(meta.description)}</p>` + article + (sources ? `<h2>${english ? 'Sources' : '출처'}</h2><ol>${sources}</ol>` : '')).replace(/(href|src)="(\/(?!\/)[^"]*|#[^"]*)"/g, (_, attr, link) => `${attr}="${link.startsWith('#') ? canonical : siteUrl}${link}"`);
+    return `<item><title>${escapeHtml(meta.title)}</title><link>${canonical}</link><guid isPermaLink="true">${canonical}</guid><pubDate>${new Date(`${meta.published}T00:00:00+09:00`).toUTCString()}</pubDate><description>${escapeHtml(full)}</description><category>${escapeHtml(meta.category)}</category></item>`;
+  }).join('\n');
+  const items = feedItems(published, 'ko');
   await writeFile(path.join(outputRoot, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>ITING Insights</title><link>${siteUrl}/blog/</link><atom:link href="${siteUrl}/feed.xml" rel="self" type="application/rss+xml"/><description>ITING Communications company news, GEO, AX, and AI trends.</description><language>ko-KR</language>${items}</channel></rss>\n`);
-  const englishItems = englishPublished.map(({ meta }) => `<item><title>${escapeHtml(meta.title)}</title><link>${siteUrl}/en/blog/${meta.slug}/</link><guid isPermaLink="true">${siteUrl}/en/blog/${meta.slug}/</guid><pubDate>${new Date(`${meta.published}T00:00:00+09:00`).toUTCString()}</pubDate><description>${escapeHtml(meta.description)}</description><category>${escapeHtml(meta.category)}</category></item>`).join('\n');
+  const englishItems = feedItems(englishPublished, 'en');
   await writeFile(path.join(outputRoot, 'en', 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>ITING Insights</title><link>${siteUrl}/en/blog/</link><atom:link href="${siteUrl}/en/feed.xml" rel="self" type="application/rss+xml"/><description>Source-checked company news, GEO, AX, and AI trends from ITING Communications.</description><language>en</language>${englishItems}</channel></rss>\n`);
 }
 
