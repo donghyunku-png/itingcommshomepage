@@ -34,7 +34,7 @@ From December 23 to 29, ITING Communications was mentioned in **122 out of 360 A
 | December 16–22 | 137/378 | 36.2% |
 | December 23–29 | 122/360 | 33.9% |
 
-We monitored six Korean-language prompts through the official APIs for ChatGPT, Gemini, and Perplexity, with web search enabled. December 30 is excluded from the weekly comparison because only its morning observations had been completed. The ChatGPT model changed on December 24 and the weeks had different answer counts. The change cannot be attributed to website improvements alone.
+We monitored six Korean-language prompts through the official APIs for ChatGPT, Gemini, and Perplexity, with web search enabled. December 30 is excluded from the weekly comparison because only its morning observations had been completed. The ChatGPT measurement model changed from `gpt-5.5` to `gpt-6-luna` on December 24 and the weeks had different answer counts. The change cannot be attributed to website improvements alone.
 
 ## Monthly context: Which questions surfaced ITING?
 
@@ -63,6 +63,12 @@ Although general recommendations remain a gap, our monitoring confirms that AI h
 | China GEO example | 15/1,296 |
 
 The preceding report recorded 64/1,044 answers citing the official GEO service URL. The cumulative observation periods and denominators differ, so we do not treat this as a simple increase in effectiveness. The seven-day before-and-after comparisons for the comparison FAQ and China GEO selection guide both remained within the report’s margin of error.
+
+## Adapting GEO to changes in AI search models
+
+During this observation period, the ChatGPT measurement model changed. Even within the same AI search service, a new model version may change how it searches, which sources it consults, and how often it mentions a brand. GEO is therefore an ongoing process of monitoring results and trends for each AI search engine and model version, not a one-time improvement.
+
+ITING Communications will continue to distinguish observations before and after model changes and improve relevant content and evidence according to the needs of each engine. Rather than assuming that the model change caused this week's movement in mention rates, we will examine it through repeated measurements.
 
 ## Priorities for next week
 
