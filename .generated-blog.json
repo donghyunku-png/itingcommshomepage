@@ -1,5 +1,7 @@
 {
   "slugs": [
+    "geo-maintain-cited-content",
+    "geo-weekly-observation-incheon-06",
     "data-center-cost-korea-japan-power",
     "geo-ai-search-engine-citation-differences",
     "geo-ai-hotel-recommendation-reasons",
@@ -40,6 +42,8 @@
     "iting-communications-introduction"
   ],
   "englishSlugs": [
+    "geo-maintain-cited-content",
+    "geo-weekly-observation-incheon-06",
     "data-center-cost-korea-japan-power",
     "geo-ai-search-engine-citation-differences",
     "geo-ai-hotel-recommendation-reasons",
