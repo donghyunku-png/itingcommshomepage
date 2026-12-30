@@ -29,10 +29,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" > /tmp/pages.json
-          target=$(jq -r '.commit' /tmp/pages.json)
-          test "$(jq -r '.status' /tmp/pages.json)" = built
-          test "$target" = "$(git rev-parse HEAD)"
+          target=$(git rev-parse HEAD)
+          # The legacy Pages builds API can report the previous commit even after
+          # the dynamic Pages deployment has succeeded. Require an exact successful
+          # Pages workflow for this HEAD; indexnow.mjs also verifies the live bytes.
+          page_run=""
+          for delay in 0 5 10 15 20 25; do
+            if [ "$delay" -gt 0 ]; then sleep "$delay"; fi
+            page_run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$target&status=success&per_page=100" --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment" and .status == "completed" and .conclusion == "success")] | .[0].id // empty')
+            if [ -n "$page_run" ]; then break; fi
+          done
+          if [ -z "$page_run" ]; then echo "::error::No successful Pages deployment found for $target; no URL submitted"; exit 1; fi
+          echo "Verified Pages workflow $page_run for $target"
           echo "TARGET_SHA=$target" >> "$GITHUB_ENV"
           artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-checkpoint&per_page=100" --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | reverse | .[0].id // empty')
           if [ -n "$artifact" ]; then

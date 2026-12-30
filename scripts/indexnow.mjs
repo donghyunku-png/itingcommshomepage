@@ -7,6 +7,20 @@ const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
 export function sitemapURLs(xml){return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);}
 export function fileForURL(url){const u=new URL(url);if(u.origin!==`https://${HOST}`||u.search||u.hash)throw Error('Noncanonical URL');return decodeURIComponent(u.pathname).replace(/^\//,'')+(u.pathname.endsWith('/')?'index.html':'');}
 export function changedURLs(before,after,changed){return [...new Set([...before,...after])].filter(u=>changed.has(fileForURL(u)));}
+// Verify the changed URL is actually serving the intended deployment before notifying.
+export async function verifyLivePage(url,expected,request=fetch,sleep=ms=>new Promise(r=>setTimeout(r,ms))){
+ fileForURL(url);
+ for(let attempt=0;attempt<6;attempt++){
+  try{
+   const r=await request(url,{redirect:'manual',headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(15000)});
+   if(expected===null){
+    if(r.status===404||r.status===410)return;
+   }else if(r.status===200&&Buffer.from(await r.arrayBuffer()).equals(expected))return;
+  }catch{}
+  if(attempt<5)await sleep(Math.min(15000,2000*2**attempt));
+ }
+ throw Error(`Live page does not match deployed target: ${url}`);
+}
 export async function submit(payload,request=fetch,sleep=ms=>new Promise(r=>setTimeout(r,ms))){
  for(let attempt=0;attempt<4;attempt++){
   let r;try{r=await request('https://api.indexnow.org/indexnow',{method:'POST',headers:{'content-type':'application/json; charset=utf-8'},body:JSON.stringify(payload),signal:AbortSignal.timeout(30000)});}catch(e){if(attempt===3)throw e;await sleep(2000*2**attempt);continue;}
@@ -25,6 +39,17 @@ async function main(){
  const urls=changedURLs(before,after,changed);
  console.log(`Changed public URLs: ${urls.length}`);for(const u of urls)console.log(u);
  if(process.env.DRY_RUN==='1')return;
+ // Use the target's tracked files, not metadata from a possibly stale Pages API.
+ const tracked=new Set(git('ls-tree','-r','--name-only',target).split('\n'));
+ for(let i=0;i<urls.length;i+=4){
+  await Promise.all(urls.slice(i,i+4).map(url=>{
+   const file=fileForURL(url);
+   const expected=tracked.has(file)?execFileSync('git',['show',`${target}:${file}`]):null;
+   return verifyLivePage(url,expected);
+  }));
+ }
+ console.log('Verified live content for changed public URLs.');
+
  const keyFiles=git('ls-tree','--name-only',target).split('\n').filter(x=>/^[a-f0-9]{32}\.txt$/.test(x));
  if(keyFiles.length!==1)throw Error('Expected exactly one key file');
  const key=git('show',`${target}:${keyFiles[0]}`);if(key!==keyFiles[0].slice(0,-4))throw Error('Key mismatch');

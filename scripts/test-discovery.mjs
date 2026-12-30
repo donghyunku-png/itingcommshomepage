@@ -211,6 +211,8 @@ for (const prefix of ['', '/en']) {
   const visible = service.match(/class="service-updated">[^<]*<time datetime="([^"]+)"/)?.[1];
   assert(visible, 'GEO page has a visible review date');
   assert.equal(schemas(service).find(node => node['@type'] === 'WebPage')?.dateModified, visible, 'GEO visible and structured dates agree');
+  assert(sitemap.includes(`<loc>${site}${canonicalPath}</loc><lastmod>${visible}</lastmod>`), 'GEO sitemap lastmod matches visible and structured date');
+
 }
 console.log('GEO link, fallback redirect, Social sharing and review date regressions passed.');
 
@@ -219,7 +221,7 @@ for (const prefix of ['', '/en']) {
   const page = await htmlFor(prefix + '/services/geo-marketing/');
   const evidence = page.match(/<section [^>]*id="evidence">([\s\S]*?)<\/section>/)?.[1];
   assert(evidence, prefix + ': visible GEO evidence section');
-  for (const slug of ['china-geo-repeat-visibility-case', 'geo-weekly-observation-incheon-05']) {
+  for (const slug of ['china-geo-repeat-visibility-case', 'geo-weekly-observation-incheon-05', 'geo-weekly-observation-incheon-06']) {
     const route = prefix + '/blog/' + slug + '/';
     assert(evidence.includes('href="' + route + '"'), prefix + ': case evidence link');
     assert(urls.includes(site + route), prefix + ': case page present in sitemap');

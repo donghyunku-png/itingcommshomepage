@@ -582,8 +582,12 @@ async function injectHomepage(articles, locale = 'ko') {
 
 async function buildDiscovery(published, englishPublished, servicePaths) {
   const staticUrls = [...servicePaths, '/', '/en/', '/blog/', '/en/blog/', ...categories.flatMap(({ slug }) => [`/blog/category/${slug}/`, `/en/blog/category/${slug}/`]), '/privacy.html', '/en/privacy.html', '/terms.html', '/en/terms.html'];
-  // Do not refresh static lastmod on unrelated blog builds; omit when no reliable per-page date is available.
-  const urls = staticUrls.map((url) => `  <url><loc>${siteUrl}${url}</loc></url>`);
+  // Only explicit per-service dates are reliable lastmod values; never stamp unrelated pages with the build date.
+  const {services} = JSON.parse(await readFile(path.join(root, 'content/service-pages.json'), 'utf8'));
+  const serviceLastmod = new Map(services.filter(s => s.updated).flatMap(s => [
+    [`/services/${s.slug}/`, s.updated], [`/en/services/${s.slug}/`, s.updated]
+  ]));
+  const urls = staticUrls.map((url) => `  <url><loc>${siteUrl}${url}</loc>${serviceLastmod.has(url) ? `<lastmod>${serviceLastmod.get(url)}</lastmod>` : ''}</url>`);
   for (const { meta } of published) urls.push(`  <url><loc>${siteUrl}/blog/${meta.slug}/</loc><lastmod>${meta.updated || meta.published}</lastmod></url>`);
   for (const { meta } of englishPublished) urls.push(`  <url><loc>${siteUrl}/en/blog/${meta.slug}/</loc><lastmod>${meta.updated || meta.published}</lastmod></url>`);
   await writeFile(path.join(outputRoot, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {changedURLs,fileForURL,submit} from './indexnow.mjs';
+import {changedURLs,fileForURL,submit,verifyLivePage} from './indexnow.mjs';
 const h='https://www.itingcomms.com';
 assert.equal(fileForURL(h+'/'),'index.html');assert.equal(fileForURL(h+'/blog/a/'),'blog/a/index.html');
 assert.throws(()=>fileForURL('https://evil.example/'));assert.throws(()=>fileForURL(h+'/?q=x'));
@@ -9,4 +9,11 @@ let calls=0;assert.equal(await submit({},async()=>({status:++calls===1?429:200,h
 assert.equal(await submit({},async()=>({status:202})),202);
 await assert.rejects(submit({},async()=>({status:403})),/403/);
 await assert.rejects(submit({},async()=>({status:503,headers:new Headers()}),async()=>{}),/503/);
+const immediate=async()=>{};
+let tries=0;
+await verifyLivePage(h+'/blog/a/',Buffer.from('new'),async()=>({status:200,arrayBuffer:async()=>Buffer.from(++tries===1?'old':'new')}),immediate);
+assert.equal(tries,2);
+await verifyLivePage(h+'/old/',null,async()=>({status:404}),immediate);
+await assert.rejects(verifyLivePage(h+'/blog/a/',Buffer.from('new'),async()=>({status:200,arrayBuffer:async()=>Buffer.from('old')}),immediate),/does not match/);
+await assert.rejects(verifyLivePage(h+'/old/',null,async()=>({status:200}),immediate),/does not match/);
 console.log('IndexNow tests passed');
